@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dreamsedge | GTM Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#F8F7F4;
+  --surface:#FFFFFF;
+  --border:#E2DDD6;
+  --text-primary:#1A1816;
+  --text-secondary:#5A5550;
+  --text-muted:#9E9890;
+  --text-field:#2A2825;
+  --radius:6px;
+  --radius-lg:10px;
+  --shadow:0 1px 4px rgba(0,0,0,0.07);
+  --gold:#C8873A;
+  --gold-light:#E4CCAA;
+  --gold-text:#3C1E08;
+  /* PSP */
+  --psp-hbg:#BDD4CE;--psp-ht:#1E3A34;--psp-sec:#2E6058;--psp-foc:#3A7068;--psp-mbg:#E6F0EE;--psp-num:#2E6058;
+  /* VBC */
+  --vbc-hbg:#C4D8BC;--vbc-ht:#243C22;--vbc-sec:#3E6038;--vbc-foc:#4E7048;--vbc-mbg:#E8F0E4;--vbc-num:#3E6038;
+  /* NOMAD */
+  --nom-hbg:#BECCD8;--nom-ht:#1A2C3C;--nom-sec:#2C4C66;--nom-foc:#3A5C76;--nom-mbg:#E2EAF0;--nom-num:#2C4C66;
+  /* CREATIVE */
+  --cre-hbg:#E4CCAA;--cre-ht:#3C1E08;--cre-sec:#8A4A18;--cre-foc:#9A5A28;--cre-mbg:#F4E8D8;--cre-num:#8A4A18;
+  /* CATCHALL */
+  --cat-hbg:#D4CEC4;--cat-ht:#2C2820;--cat-sec:#5A5240;--cat-foc:#6A6050;--cat-mbg:#E8E4DC;--cat-num:#5A5240;
+  /* tags */
+  --risk-hbg:#FDEEE9;--risk-ht:#B03010;
+  --risk-mbg:#FDF3E7;--risk-mt:#8A5A10;
+  --opp-bg:#E6F2E8;--opp-t:#1C5C30;
+  --voc-bg:#EEE8F4;--voc-t:#4A2878;
+  --loop-bg:#E8F0F8;--loop-t:#1C3C6A;
+}
+body{font-family:"Instrument Sans","DM Sans",sans-serif;background:var(--bg);color:var(--text-primary);font-size:13px;line-height:1.6;min-height:100vh;}
+
+/* HEADER */
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:.875rem 2.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.hd-left{display:flex;align-items:baseline;gap:14px;}
+.hd-title{font-size:17px;font-weight:500;letter-spacing:-.4px;}
+.hd-sub{font-size:11px;color:var(--text-muted);letter-spacing:.07em;text-transform:uppercase;}
+.hd-badge{font-size:11px;color:var(--text-muted);border:1px solid var(--border);padding:3px 10px;border-radius:20px;}
+
+/* MAIN */
+.main{padding:2rem 2.5rem 5rem;max-width:1540px;margin:0 auto;}
+
+/* INTRO */
+.intro{text-align:center;margin-bottom:1.75rem;}
+.intro h2{font-size:24px;font-weight:500;letter-spacing:-.4px;margin-bottom:.3rem;}
+.intro p{font-size:13px;color:var(--text-secondary);max-width:520px;margin:0 auto;}
+
+/* OPTIMIZATION BOX */
+.opt-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.75rem;box-shadow:var(--shadow);}
+.opt-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+.opt-row{display:flex;gap:.75rem;align-items:flex-start;}
+.opt-intro{font-size:12px;color:var(--text-secondary);white-space:nowrap;padding-top:9px;}
+.opt-fields{display:flex;flex:1;gap:.75rem;flex-wrap:wrap;}
+.opt-fields input{flex:1;min-width:160px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius);font-family:"Instrument Sans","DM Sans",sans-serif;font-size:12px;color:var(--text-primary);background:var(--surface);outline:none;}
+.opt-fields input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(200,135,58,.12);}
+
+/* TABS */
+.tab-nav{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:0;}
+.tab-btn{padding:.625rem 1.25rem;font-size:12px;font-weight:500;color:var(--text-muted);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s;letter-spacing:.01em;white-space:nowrap;}
+.tab-btn:hover{color:var(--text-primary);}
+.tab-btn.psp.active{color:var(--psp-sec);border-bottom-color:var(--psp-sec);}
+.tab-btn.vbc.active{color:var(--vbc-sec);border-bottom-color:var(--vbc-sec);}
+.tab-btn.nom.active{color:var(--nom-sec);border-bottom-color:var(--nom-sec);}
+.tab-btn.cre.active{color:var(--cre-sec);border-bottom-color:var(--cre-sec);}
+.tab-btn.cat.active{color:var(--cat-sec);border-bottom-color:var(--cat-sec);}
+
+/* PANELS */
+.tab-panel{display:none;background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius-lg) var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);}
+.tab-panel.active{display:block;}
+.panel-header{padding:.75rem 1.25rem;border-radius:var(--radius) var(--radius) 0 0;margin:-1.5rem -1.5rem 1.25rem;display:flex;align-items:baseline;justify-content:space-between;}
+.psp .panel-header{background:var(--psp-hbg);}
+.vbc .panel-header{background:var(--vbc-hbg);}
+.nom .panel-header{background:var(--nom-hbg);}
+.cre .panel-header{background:var(--cre-hbg);}
+.cat .panel-header{background:var(--cat-hbg);}
+.panel-name{font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;}
+.psp .panel-name{color:var(--psp-ht);}
+.vbc .panel-name{color:var(--vbc-ht);}
+.nom .panel-name{color:var(--nom-ht);}
+.cre .panel-name{color:var(--cre-ht);}
+.cat .panel-name{color:var(--cat-ht);}
+.panel-score{font-size:11px;color:var(--text-muted);}
+
+.panel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;}
+.panel-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem;}
+.panel-section{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.625rem;}
+.psp .sec-label{color:var(--psp-sec);}
+.vbc .sec-label{color:var(--vbc-sec);}
+.nom .sec-label{color:var(--nom-sec);}
+.cre .sec-label{color:var(--cre-sec);}
+.cat .sec-label{color:var(--cat-sec);}
+
+.field{margin-bottom:.75rem;}
+.field:last-child{margin-bottom:0;}
+.field label{display:block;font-size:11px;font-weight:500;color:var(--text-field);margin-bottom:4px;}
+.field input,.field select,.field textarea{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius);font-family:"Instrument Sans","DM Sans",sans-serif;font-size:12px;color:var(--text-primary);background:var(--surface);outline:none;resize:none;appearance:none;}
+.field textarea{min-height:54px;line-height:1.5;}
+.psp .field input:focus,.psp .field select:focus,.psp .field textarea:focus{border-color:var(--psp-foc);box-shadow:0 0 0 2px rgba(46,96,88,.1);}
+.vbc .field input:focus,.vbc .field select:focus,.vbc .field textarea:focus{border-color:var(--vbc-foc);box-shadow:0 0 0 2px rgba(62,96,56,.1);}
+.nom .field input:focus,.nom .field select:focus,.nom .field textarea:focus{border-color:var(--nom-foc);box-shadow:0 0 0 2px rgba(44,76,102,.1);}
+.cre .field input:focus,.cre .field select:focus,.cre .field textarea:focus{border-color:var(--cre-foc);box-shadow:0 0 0 2px rgba(138,74,24,.1);}
+.cat .field input:focus,.cat .field select:focus,.cat .field textarea:focus{border-color:var(--cat-foc);box-shadow:0 0 0 2px rgba(90,82,64,.1);}
+
+.checklist{list-style:none;}
+.checklist li{display:flex;gap:8px;align-items:flex-start;margin-bottom:5px;font-size:12px;color:var(--text-secondary);}
+.checklist li input[type=checkbox]{margin-top:3px;accent-color:var(--psp-sec);cursor:pointer;}
+.vbc .checklist li input[type=checkbox]{accent-color:var(--vbc-sec);}
+.nom .checklist li input[type=checkbox]{accent-color:var(--nom-sec);}
+.cre .checklist li input[type=checkbox]{accent-color:var(--cre-sec);}
+.cat .checklist li input[type=checkbox]{accent-color:var(--cat-sec);}
+
+/* BUTTON */
+.btn-row{display:flex;flex-direction:column;align-items:center;gap:10px;margin:1.5rem 0 2.5rem;}
+.btn-hint{font-size:11px;color:var(--text-muted);letter-spacing:.05em;}
+.primary-btn{background:var(--gold);color:var(--gold-text);border:none;padding:12px 52px;font-family:"Instrument Sans","DM Sans",sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;border-radius:var(--radius);cursor:pointer;transition:background .2s,transform .1s;min-width:260px;}
+.primary-btn:hover{background:#B87830;}
+.primary-btn:active{transform:scale(.98);}
+
+/* OUTPUT */
+.out-section{display:none;}
+.out-section.visible{display:block;}
+.out-header{text-align:center;margin-bottom:1.75rem;}
+.out-header h3{font-size:22px;font-weight:500;letter-spacing:-.4px;margin-bottom:.25rem;}
+.out-header p{font-size:12px;color:var(--text-muted);}
+
+/* PERSONA CARDS - side by side */
+.cards-wrap{overflow-x:auto;padding-bottom:.75rem;margin-bottom:2.5rem;}
+.cards-grid{display:grid;grid-template-columns:repeat(5,minmax(280px,1fr));gap:1.25rem;min-width:1480px;}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);}
+.pcard-hdr{padding:.75rem 1.25rem;border-bottom:1px solid var(--border);}
+.psp .pcard-hdr{background:var(--psp-hbg);}
+.vbc .pcard-hdr{background:var(--vbc-hbg);}
+.nom .pcard-hdr{background:var(--nom-hbg);}
+.cre .pcard-hdr{background:var(--cre-hbg);}
+.cat .pcard-hdr{background:var(--cat-hbg);}
+.pcard-name{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;}
+.psp .pcard-name{color:var(--psp-ht);}
+.vbc .pcard-name{color:var(--vbc-ht);}
+.nom .pcard-name{color:var(--nom-ht);}
+.cre .pcard-name{color:var(--cre-ht);}
+.cat .pcard-name{color:var(--cat-ht);}
+.pcard-meta{font-size:10px;color:var(--text-muted);margin-top:2px;}
+.pcard-body{padding:1.25rem;}
+.out-row{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.out-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.out-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.psp .out-label{color:var(--psp-sec);}
+.vbc .out-label{color:var(--vbc-sec);}
+.nom .out-label{color:var(--nom-sec);}
+.cre .out-label{color:var(--cre-sec);}
+.cat .out-label{color:var(--cat-sec);}
+.out-val{font-size:12px;color:var(--text-primary);line-height:1.55;}
+.out-val.territory{font-weight:500;font-size:13px;letter-spacing:-.01em;}
+.out-quote{font-size:13px;font-style:italic;color:var(--text-secondary);line-height:1.5;margin-bottom:0;}
+.tag-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+.tag{font-size:10px;padding:2px 8px;border-radius:20px;}
+.tag-risk{background:var(--risk-hbg);color:var(--risk-ht);}
+.tag-warn{background:var(--risk-mbg);color:var(--risk-mt);}
+.tag-opp{background:var(--opp-bg);color:var(--opp-t);}
+.tag-voc{background:var(--voc-bg);color:var(--voc-t);}
+.tag-loop{background:var(--loop-bg);color:var(--loop-t);}
+.ai{display:flex;gap:9px;margin-bottom:6px;align-items:flex-start;}
+.ai:last-child{margin-bottom:0;}
+.ai-n{font-size:10px;font-weight:600;min-width:16px;padding-top:1px;}
+.psp .ai-n{color:var(--psp-num);}
+.vbc .ai-n{color:var(--vbc-num);}
+.nom .ai-n{color:var(--nom-num);}
+.cre .ai-n{color:var(--cre-num);}
+.cat .ai-n{color:var(--cat-num);}
+.ai-t{font-size:11px;color:var(--text-primary);line-height:1.5;}
+.signal-box{border-radius:var(--radius);padding:8px 10px;margin-top:4px;}
+.psp .signal-box{background:var(--psp-mbg);}
+.vbc .signal-box{background:var(--vbc-mbg);}
+.nom .signal-box{background:var(--nom-mbg);}
+.cre .signal-box{background:var(--cre-mbg);}
+.cat .signal-box{background:var(--cat-mbg);}
+.sig-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;}
+.psp .sig-label{color:var(--psp-sec);}
+.vbc .sig-label{color:var(--vbc-sec);}
+.nom .sig-label{color:var(--nom-sec);}
+.cre .sig-label{color:var(--cre-sec);}
+.cat .sig-label{color:var(--cat-sec);}
+.sig-val{font-size:11px;color:var(--text-secondary);line-height:1.45;}
+
+/* CROSS-PERSONA */
+.cross-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);margin-bottom:1.75rem;}
+.cross-hdr{padding:.875rem 1.5rem;border-bottom:1px solid var(--border);background:#F2EFE8;display:flex;align-items:center;justify-content:space-between;}
+.cross-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-primary);}
+.cross-sub{font-size:11px;color:var(--text-muted);}
+.cross-body{padding:1.5rem;}
+
+/* TABLES */
+.data-table{width:100%;border-collapse:collapse;font-size:12px;}
+.data-table th{text-align:left;padding:8px 12px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border);}
+.data-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45;color:var(--text-secondary);}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table td:first-child{font-weight:500;color:var(--text-primary);white-space:nowrap;}
+.phase-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:3px;line-height:1.6;}
+.ph1{background:#E6F0EE;color:#2E6058;}
+.ph2{background:#E4EAF0;color:#2C4C66;}
+.ph3{background:#F4E8D8;color:#8A4A18;}
+.phAll{background:#F2EFE8;color:#5A5240;}
+.dot-yes{color:#1C5C30;font-weight:600;font-size:13px;}
+.dot-no{color:#C8C0B8;font-size:13px;}
+
+/* IF/THEN TABLE */
+.ifthen-persona{margin-bottom:2rem;}
+.ifthen-persona:last-child{margin-bottom:0;}
+.ifthen-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem;}
+.ifthen-table{width:100%;border-collapse:collapse;font-size:12px;}
+.ifthen-table th{text-align:left;padding:7px 12px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border);background:#FAFAF8;}
+.ifthen-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45;}
+.ifthen-table tr:last-child td{border-bottom:none;}
+.ifthen-table td:nth-child(1){color:var(--text-secondary);width:32%;}
+.ifthen-table td:nth-child(2){font-weight:500;color:var(--text-primary);width:34%;}
+.ifthen-table td:nth-child(3){color:var(--text-secondary);width:34%;}
+
+.divider{height:1px;background:var(--border);margin:1.25rem 0;}
+
+@media(max-width:960px){
+  .main{padding:1.25rem 1.25rem 3rem;}
+  header{padding:.875rem 1.25rem;}
+  .panel-grid{grid-template-columns:1fr 1fr;}
+  .panel-grid-2{grid-template-columns:1fr;}
+  .opt-fields{flex-direction:column;}
+}
+
+  /* ── dropdown arrow indicator ── */
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='%239E9890' stroke-width='1.5' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px 6px;
+    padding-right: 28px;
+  }
+  /* ── north star bar ── */
+  .north-star-bar {
+    background: #1A1C1E;
+    color: #F4F2EE;
+    font: 600 0.7rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.25rem;
+    border-radius: 4px;
+    margin: 0.75rem 0 0.5rem;
+    display: inline-block;
+  }
+  /* ── optimization banner ── */
+  .opt-banner-display {
+    display: none;
+    background: #2A6560;
+    color: #F4F2EE;
+    font: 500 0.75rem/1.4 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+  }
+  /* ── sample content section ── */
+  .content-persona-hdr {
+    font: 700 0.8rem/1.2 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 1.5rem 0 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid currentColor;
+  }
+  .content-tiers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  @media(max-width:700px) { .content-tiers { grid-template-columns: 1fr; } }
+  .content-tier {
+    background: #fff;
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    border: 1px solid #E2DED8;
+  }
+  .tier-label {
+    font: 700 0.72rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7A6E5F;
+    margin-bottom: 0.75rem;
+  }
+  .content-sample {
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid #E2DED8;
+    padding-bottom: 0.85rem;
+  }
+  .content-sample:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .cs-type {
+    font: 600 0.68rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #9E9890;
+    margin-bottom: 0.3rem;
+  }
+  .cs-copy {
+    font: 400 0.85rem/1.5 "Instrument Sans","DM Sans",sans-serif;
+    color: #1A1C1E;
+    margin: 0 0 0.2rem;
+  }
+  .cs-note {
+    font: 400 italic 0.78rem/1.3 "Instrument Sans","DM Sans",sans-serif;
+    color: #9E9890;
+    margin: 0;
+  }
+  /* ── roadmap section ── */
+  .roadmap-btn-row {
+    text-align: center;
+    margin: 2rem 0 1rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #E2DED8;
+  }
+  .roadmap-hint {
+    font: 400 0.82rem/1.4 "Instrument Sans","DM Sans",sans-serif;
+    color: #7A6E5F;
+    margin-bottom: 0.75rem;
+  }
+  .roadmap-phase {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #E2DED8;
+  }
+  .roadmap-phase:last-child { border-bottom: none; }
+  .roadmap-phase-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .roadmap-phase-tag {
+    font: 700 0.7rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #2A6560;
+    color: #fff;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .roadmap-phase-goal {
+    font: 500 0.82rem/1.3 "Instrument Sans","DM Sans",sans-serif;
+    color: #1A1C1E;
+  }
+  .roadmap-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+  @media(max-width:700px) { .roadmap-cols { grid-template-columns: 1fr; } }
+  .roadmap-col-hdr {
+    font: 700 0.68rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7A6E5F;
+    margin-bottom: 0.4rem;
+  }
+  .roadmap-item {
+    font: 400 0.82rem/1.45 "Instrument Sans","DM Sans",sans-serif;
+    color: #1A1C1E;
+    margin-bottom: 0.2rem;
+    padding-left: 0.75rem;
+    border-left: 2px solid #E2DED8;
+  }
+  .roadmap-gate {
+    font: 400 italic 0.78rem/1.3 "Instrument Sans","DM Sans",sans-serif;
+    color: #4E7E7A;
+    margin-top: 0.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid #E2DED8;
+  }
+
+  /* ── planning section divider ── */
+  .planning-divider {
+    text-align: center;
+    margin: 3rem 0 2rem;
+    position: relative;
+  }
+  .planning-divider::before {
+    content: '';
+    display: block;
+    height: 2px;
+    background: #E2DED8;
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+  }
+  .planning-divider-label {
+    display: inline-block;
+    background: #F4F2EE;
+    position: relative;
+    padding: 0 1rem;
+    font: 700 0.72rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7A6E5F;
+  }
+  /* ── onboarding email arc ── */
+  .email-arc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+  @media(max-width:900px) { .email-arc-grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width:500px) { .email-arc-grid { grid-template-columns: 1fr; } }
+  .email-card {
+    background: #fff;
+    border: 1px solid #E2DED8;
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+  }
+  .email-card-hdr {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .email-num {
+    font: 700 0.68rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #2A6560;
+    color: #fff;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .email-timing {
+    font: 400 0.75rem/1 "Instrument Sans","DM Sans",sans-serif;
+    color: #9E9890;
+  }
+  .email-goal {
+    font: 600 0.8rem/1.3 "Instrument Sans","DM Sans",sans-serif;
+    color: #1A1C1E;
+    margin-bottom: 0.5rem;
+  }
+  .email-persona-row {
+    border-top: 1px solid #E2DED8;
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .ep-persona {
+    font: 700 0.68rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .ep-note {
+    font: 400 0.78rem/1.4 "Instrument Sans","DM Sans",sans-serif;
+    color: #4A4A4A;
+    margin-bottom: 0.4rem;
+  }
+  .ep-note:last-child { margin-bottom: 0; }
+  /* ── waitlist to beta ── */
+  .beta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media(max-width:700px) { .beta-grid { grid-template-columns: 1fr; } }
+  .criteria-table { width: 100%; border-collapse: collapse; font: 400 0.82rem/1.4 "Instrument Sans","DM Sans",sans-serif; }
+  .criteria-table th { font: 700 0.7rem/1 "Instrument Sans","DM Sans",sans-serif; letter-spacing: 0.05em; text-transform: uppercase; color: #7A6E5F; text-align: left; padding: 0.4rem 0.6rem; border-bottom: 2px solid #E2DED8; }
+  .criteria-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid #E2DED8; vertical-align: top; color: #1A1C1E; }
+  .criteria-table tr:last-child td { border-bottom: none; }
+  .criteria-table .gate { font: 500 0.78rem/1.3 "Instrument Sans","DM Sans",sans-serif; color: #2A6560; }
+  /* ── referral mechanics ── */
+  .referral-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  @media(max-width:700px) { .referral-grid { grid-template-columns: 1fr; } }
+  .referral-card {
+    background: #fff;
+    border: 1px solid #E2DED8;
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+  }
+  .referral-persona {
+    font: 700 0.72rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid currentColor;
+  }
+  .referral-method { font: 600 0.8rem/1.3 "Instrument Sans","DM Sans",sans-serif; color: #1A1C1E; margin-bottom: 0.4rem; }
+  .referral-detail { font: 400 0.78rem/1.4 "Instrument Sans","DM Sans",sans-serif; color: #4A4A4A; margin-bottom: 0.3rem; }
+  .referral-team { font: 400 italic 0.75rem/1.3 "Instrument Sans","DM Sans",sans-serif; color: #7A6E5F; }
+  /* ── content calendar ── */
+  .cal-week {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 1fr;
+    gap: 0.5rem;
+    align-items: start;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #E2DED8;
+  }
+  .cal-week:last-child { border-bottom: none; }
+  .cal-week-label {
+    font: 700 0.72rem/1.2 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7A6E5F;
+    padding-top: 0.1rem;
+  }
+  .cal-channel {
+    font: 700 0.68rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9E9890;
+    margin-bottom: 0.2rem;
+  }
+  .cal-item {
+    font: 400 0.8rem/1.4 "Instrument Sans","DM Sans",sans-serif;
+    color: #1A1C1E;
+  }
+  .cal-note {
+    font: 400 italic 0.75rem/1.3 "Instrument Sans","DM Sans",sans-serif;
+    color: #9E9890;
+  }
+  .cal-header-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 1fr;
+    gap: 0.5rem;
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 2px solid #E2DED8;
+  }
+  .cal-col-hdr {
+    font: 700 0.68rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7A6E5F;
+  }
+  @media(max-width:700px) {
+    .cal-header-row, .cal-week { grid-template-columns: 1fr; }
+    .cal-header-row { display: none; }
+  }
+
+  /* ── dynamic roadmap step ── */
+  .roadmap-step {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #E2DED8;
+  }
+  .roadmap-step:last-child { border-bottom: none; }
+  .roadmap-step-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .roadmap-step-label-input {
+    font: 700 0.72rem/1 "Instrument Sans","DM Sans",sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #2A6560;
+    color: #fff;
+    padding: 0.25rem 0.7rem;
+    border-radius: 3px;
+    border: none;
+    cursor: text;
+    width: 80px;
+    text-align: center;
+  }
+  .roadmap-step-label-input:focus { outline: 2px solid #4E7E7A; outline-offset: 2px; }
+  .roadmap-persona-select {
+    font: 500 0.82rem/1 "Instrument Sans","DM Sans",sans-serif;
+    color: #1A1C1E;
+    background: #fff;
+    border: 1px solid #C8C4BE;
+    border-radius: 4px;
+    padding: 0.3rem 1.8rem 0.3rem 0.6rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='%239E9890' stroke-width='1.5' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 10px 6px;
+    appearance: none;
+  }
+  .roadmap-persona-select:focus { outline: 2px solid #4E7E7A; }
+  .roadmap-step-goal {
+    font: 400 italic 0.78rem/1.3 "Instrument Sans","DM Sans",sans-serif;
+    color: #4E7E7A;
+  }
+  .roadmap-note {
+    font: 400 0.72rem/1.4 "Instrument Sans","DM Sans",sans-serif;
+    color: #9E9890;
+    margin-top: 0.75rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed #E2DED8;
+  }
+  .generate-btn{background:#2A6560;color:#F4F2EE;border:none;padding:12px 52px;font-family:"Instrument Sans","DM Sans",sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;border-radius:var(--radius);cursor:pointer;transition:background .2s,transform .1s;min-width:260px;}
+  .generate-btn:hover{background:#1e4e4b;}
+  .generate-btn:active{transform:scale(.98);}
+  .roadmap-btn-row{display:none;}
+  .roadmap-btn-row.visible{display:block;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-left">
+    <span class="hd-title">dreamsedge</span>
+    <span class="hd-sub">GTM Intelligence</span>
+  </div>
+  <span class="hd-badge">Pre-Launch</span>
+</header>
+
+<div class="main">
+
+  <div class="intro">
+    <h2>Channel Mix by Persona</h2>
+    <p>Five personas. All pre-filled. Edit any input, generate to surface the full diagnostic — individual persona views and cross-persona strategy.</p>
+  </div>
+
+  <!-- OPTIMIZATION SENTENCE -->
+  <div class="opt-box">
+    <div class="opt-label">The Optimization Sentence</div>
+    <div class="opt-row">
+      <span class="opt-intro">For this quarter we are optimizing for</span>
+      <div class="opt-fields">
+        <input type="text" id="opt-goal" value="" placeholder="e.g. waitlist signups for private beta">
+        <input type="text" id="opt-because" placeholder="because..." value="the first 500 members set the cultural DNA">
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav">
+    <button class="tab-btn cat active" onclick="switchTab('cat')">General Living Dreamer</button>
+    <button class="tab-btn psp" onclick="switchTab('psp')">Purpose-Seeking Pro</button>
+    <button class="tab-btn vbc" onclick="switchTab('vbc')">Continuing Education</button>
+    <button class="tab-btn nom" onclick="switchTab('nom')">Digital Nomad</button>
+    <button class="tab-btn cre" onclick="switchTab('cre')">Creative Reawakening</button>
+  </div>
+
+  <!-- PSP PANEL -->
+  <div class="tab-panel psp" id="panel-psp">
+    <div class="panel-header">
+      <span class="panel-name">Purpose-Seeking Professional</span>
+      <span class="panel-score">Score 4.45 / 5.0 &nbsp;|&nbsp; Phase 1</span>
+    </div>
+    <div class="panel-grid">
+      <div>
+        <div class="field"><label>Core quote</label><input type="text" value="I feel like there's more in me."></div>
+        <div class="field"><label>Voice lines</label><textarea>"I don't want to just be successful. I want it to mean something." / "I'm trying to figure out what I actually want." / "I don't want to wake up in 10 years and realize I stayed small."</textarea></div>
+        <div class="field"><label>Life stage</label><select><option>Late 20s to early 40s. Career-established.</option><option>Early 20s. Identity-forming.</option><option>Mid-career pivot.</option><option>Post-career.</option></select></div>
+        <div class="field"><label>Typical roles</label><input type="text" value="Consulting, tech, finance, strategy, marketing, mission-driven orgs"></div>
+        <div class="field"><label>Aliveness hunger</label><select><option>4 / 5</option><option>3 / 5</option><option>5 / 5</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Core tension</label><textarea>Built a life that works — checkboxes filled, progress visible, peers approving — but something underneath keeps asking whether this is actually theirs.</textarea></div>
+        <div class="field"><label>Phase</label><select><option>Phase 1 — Foundation</option><option>Phase 2 — IRL Expansion</option><option>Phase 3 — Creative Layer</option><option>Phase 4 — Launch Activation</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Primary channels</label><textarea>Substack (primary content), LinkedIn organic, IRL events NYC + SF, alumni and professional Slack communities</textarea></div>
+        <div class="field"><label>Lead cities</label><input type="text" value="NYC (finance, consulting, media), SF (tech, mission-driven)"></div>
+      </div>
+    </div>
+    <div class="panel-grid-2">
+      <div>
+        <div class="field"><label>First hook</label><input type="text" value="You've done everything right. Now do something true."></div>
+        <div class="field"><label>Trust timeline</label><select><option>Months — reads before acting, intellectual door opens first</option><option>Weeks — event-triggered, moves quickly</option><option>Minutes — vibe check is everything</option></select></div>
+        <div class="field"><label>Trust signal to watch for</label><input type="text" value="Shares dreamsedge with one specific trusted person"></div>
+      </div>
+      <div>
+        <div class="field"><label>Channel path (short form)</label><textarea>Content earns attention → attention earns silence → silence earns one quiet action → quiet action earns trust → trust earns 2–3 referrals to exactly the right people → referrals set culture.</textarea></div>
+        <div class="field"><label>Psychological loop (entry + journey)</label><textarea>Entry: Sense — noticing the gap between lived life and desired life. Loop: Sense → Articulate (content resonance, reflection) → Be Seen (optional — event or Circle) → Move (one quiet action) → Return (content brings them back). dreamsedge role: Quiet Sense space. Articulate tools. Low-pressure Be Seen moments. One small Move prompt.</textarea></div>
+        <div class="field"><label>Don's role for this persona</label><select><option>Primary — content in Don’s voice, published by team; team hosts events</option><option>Secondary — team activates, Don present for key moments</option><option>Brand only — Don not personally required</option></select></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Vocabulary</div>
+      <div class="panel-grid-2">
+        <div class="field"><label>Use</label><input type="text" value="Honest, yours, quiet, more like mine, true, identity, the next thing"></div>
+        <div class="field"><label>Never use</label><input type="text" value="Crisis, escape, transform, level up, optimize, urgent, productivity"></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Barriers, Risks and Opportunities</div>
+      <div class="panel-grid">
+        <div class="field"><label>Key barriers</label><textarea>No non-performative container exists. Ecosystem offers pieces not a whole. No platform integrates reflection + community + action.</textarea></div>
+        <div class="field"><label>Risks</label><textarea>Messaging too broadly before beachhead dilutes cultural clarity. Wrong early users permanently distort community DNA.</textarea></div>
+        <div class="field"><label>Opportunities</label><textarea>Rare but powerful evangelists — 2–3 trusted referrals carry enormous weight. NYC and SF have highest PSP density of launch cities.</textarea></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Launch Readiness Gate — Phase 1</div>
+      <ul class="checklist">
+        <li><input type="checkbox"> Substack live with minimum 3 essays — no product mention in first content</li>
+        <li><input type="checkbox"> Waitlist page live — PSP-resonant copy, no features</li>
+        <li><input type="checkbox"> Publishing to LinkedIn in Don's voice 2x/month — thinker voice confirmed</li>
+        <li><input type="checkbox"> NYC event invite list built (20 people)</li>
+        <li><input type="checkbox"> SF event invite list built (20 people)</li>
+        <li><input type="checkbox"> First event run and followed up within 48hrs</li>
+        <li><input type="checkbox"> 10 Slack/Discord communities identified — 4 weeks of genuine contribution before dreamsedge mention</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CE PANEL -->
+  <div class="tab-panel vbc" id="panel-vbc">
+    <div class="panel-header">
+      <span class="panel-name">Continuing Education Learner</span>
+      <span class="panel-score">Score 4.25 / 5.0 &nbsp;|&nbsp; Phase 2</span>
+    </div>
+    <div class="panel-grid">
+      <div>
+        <div class="field"><label>Core quote</label><input type="text" value="I'm studying this. I want to be practicing it."></div>
+        <div class="field"><label>Voice lines</label><textarea>"I'm studying to become a filmmaker. I want to be making films." / "The class is great. The dream feels like it lives in my notebook." / "I want to apply what I'm learning, not just absorb it." / "I want to find other people who are actually doing this."</textarea></div>
+        <div class="field"><label>Life stage</label><select><option>Late 20s to 50s. Enrolled in continuing or professional education.</option><option>Early career with a private dream recently activated.</option><option>Mid-career making a deliberate pivot through coursework.</option></select></div>
+        <div class="field"><label>Typical roles</label><input type="text" value="Professionals and mid-career individuals enrolled in CE programs — often pursuing a dream held privately for years and recently given themselves permission to pursue"></div>
+        <div class="field"><label>Aliveness hunger</label><select><option>4 / 5 — dream is activated, they enrolled</option><option>3 / 5</option><option>5 / 5</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Core tension</label><textarea>Learning the craft week by week, but the dream needs somewhere to live outside the syllabus. "I'm studying to become this. I'm not yet practicing being it."</textarea></div>
+        <div class="field"><label>Phase</label><select><option selected>Phase 2 — Institutional Partnerships</option><option>Phase 1 — Foundation</option><option>Phase 3 — Creative Layer</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Primary channels</label><textarea>Continuing education programs, professional development centers, institutional partnerships, program Discord and Slack communities, subject-specific Reddit communities (r/writing, r/filmmaking, r/learnprogramming), alumni networks</textarea></div>
+        <div class="field"><label>Lead cities</label><input type="text" value="NYC, LA, SF (strong CE ecosystems in each), Lisbon (international professional development)"></div>
+      </div>
+    </div>
+    <div class="panel-grid-2">
+      <div>
+        <div class="field"><label>First hook</label><input type="text" value="You're not studying toward the dream. You're practicing it."></div>
+        <div class="field"><label>Trust timeline</label><select><option>Weeks — evaluates whether dreamsedge holds the dream vs. delivers more curriculum</option><option>Minutes — vibe check is everything</option><option>Months — reads before acting</option></select></div>
+        <div class="field"><label>Trust signal to watch for</label><input type="text" value="Found their Circle — a small group of fellow dream pursuers outside their coursework"></div>
+      </div>
+      <div>
+        <div class="field"><label>Channel path (short form)</label><textarea>Enrolled → evaluates dreamsedge vs. more curriculum → found a Circle → logged a Move → dream shifts from future state to present practice → refers peers inside and outside their institution.</textarea></div>
+        <div class="field"><label>Psychological loop (entry + journey)</label><textarea>Entry: Move — already enrolled, dream activated. Loop: Move → (Re)Articulate (what is the dream behind the coursework?) → Be Seen in Circle → Move (outside coursework) → Return (dream stays alive between classes). dreamsedge role: Helps articulate the dream behind the learning. Connects to a Circle. Prompts Moves that are not assignments.</textarea></div>
+        <div class="field"><label>Don's role for this persona</label><select><option>Secondary — institutional partnerships scale independently; Don present for key pilot launch</option><option>Primary — Don personally activates</option><option>Brand only — Don not personally required</option></select></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Vocabulary</div>
+      <div class="panel-grid-2">
+        <div class="field"><label>Use</label><input type="text" value="Practice, pursue, from study to practice, the dream behind the learning, circle, move"></div>
+        <div class="field"><label>Never use</label><input type="text" value="Course, curriculum, module, content, skills, master — anything positioning dreamsedge as parallel to coursework"></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Barriers, Risks and Opportunities</div>
+      <div class="panel-grid">
+        <div class="field"><label>Key barriers</label><textarea>No platform bridges coursework and dream pursuit. Institutions teach craft — nothing holds the dream the craft is in service of.</textarea></div>
+        <div class="field"><label>Risks</label><textarea>If dreamsedge feels like another course, CE persona disengages immediately. Critique culture in Circles kills psychological safety. Never position as curriculum.</textarea></div>
+        <div class="field"><label>Opportunities</label><textarea>Institutional partnerships scale without individual outreach. CE students are already motivated with an activated dream. Built-in community within programs. Referrals cross institutional lines.</textarea></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Launch Readiness Gate — Phase 2</div>
+      <ul class="checklist">
+        <li><input type="checkbox"> Phase 1 PSP beachhead confirmed (waitlist signal + first referrals)</li>
+        <li><input type="checkbox"> 2–3 continuing education programs per city identified for pilot partnership</li>
+        <li><input type="checkbox"> Institutional partnership one-pager created — dreamsedge holds the dream, institutions teach the craft</li>
+        <li><input type="checkbox"> "First Move" prompt developed for CE context</li>
+        <li><input type="checkbox"> Circle matching available for CE cohorts across institutions</li>
+        <li><input type="checkbox"> Don presents at one pilot program per city</li>
+        <li><input type="checkbox"> All CE copy reviewed — zero curriculum-adjacent language anywhere</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NOMAD PANEL -->
+  <div class="tab-panel nom" id="panel-nom">
+    <div class="panel-header">
+      <span class="panel-name">Expansion-Driven Digital Nomad</span>
+      <span class="panel-score">Score 4.20 / 5.0 &nbsp;|&nbsp; Phase 2</span>
+    </div>
+    <div class="panel-grid">
+      <div>
+        <div class="field"><label>Core quote</label><input type="text" value="I love the freedom. I just want it to feel more grounded."></div>
+        <div class="field"><label>Voice lines</label><textarea>"I can go anywhere, but I want something that stays with me." / "I feel connected wherever I go, but not deeply connected anywhere." / "I'm not just moving. I want to be building something."</textarea></div>
+        <div class="field"><label>Life stage</label><select><option>Late 20s to late 30s. Location-independent.</option><option>Early nomad — first 1–2 years.</option><option>Long-term nomad — 3+ years.</option></select></div>
+        <div class="field"><label>Typical roles</label><input type="text" value="Freelance, remote employee, entrepreneur, designer, developer, writer, consultant"></div>
+        <div class="field"><label>Aliveness hunger</label><select><option>4–5 / 5</option><option>3 / 5</option><option>5 / 5</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Core tension</label><textarea>Freedom already won — depth question now active. Communities reset with every city. Access without continuity.</textarea></div>
+        <div class="field"><label>Phase</label><select><option selected>Phase 2 — IRL Expansion</option><option>Phase 1 — Foundation</option><option>Phase 3 — Creative Layer</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Primary channels</label><textarea>Nomad hubs (Selina, Outsite, HP, WiFi Tribe), nomad Slack communities, retreat partnerships (Unsettled, HP), Lisbon IRL, nomad podcasts</textarea></div>
+        <div class="field"><label>Lead cities</label><input type="text" value="Lisbon (primary hub — highest nomad density), all four launch cities active"></div>
+      </div>
+    </div>
+    <div class="panel-grid-2">
+      <div>
+        <div class="field"><label>First hook</label><input type="text" value="You can go anywhere. Now go somewhere that goes with you."></div>
+        <div class="field"><label>Trust timeline</label><select><option>Weeks to months — IRL entry most powerful, portability test at month 1</option><option>Minutes — vibe check is everything</option><option>Months — reads before acting</option></select></div>
+        <div class="field"><label>Trust signal to watch for</label><input type="text" value="Still engaging after moving to a new city — portability confirmed"></div>
+      </div>
+      <div>
+        <div class="field"><label>Channel path (short form)</label><textarea>Shared physical space → organic interaction → portability test at city move → if it travels with them, loyalty deepens → they introduce dreamsedge to the next community they enter → global distribution.</textarea></div>
+        <div class="field"><label>Psychological loop (entry + journey)</label><textarea>Entry: Sense — noticing lack of continuity in freedom. Loop: Sense → Articulate (what is this freedom for?) → Be Seen (IRL or Circle) → Move (portability test) → Return (the loop travels with them across city moves). dreamsedge role: Names the depth question. Holds a consistent thread across moves. The loop is portable by design.</textarea></div>
+        <div class="field"><label>Don's role for this persona</label><select><option>Primary — team presence in Lisbon required; Don or city lead on the ground</option><option>Secondary — team activates, Don present for key moments</option><option>Brand only — Don not personally required</option></select></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Vocabulary</div>
+      <div class="panel-grid-2">
+        <div class="field"><label>Use</label><input type="text" value="Portability, through-line, travels with you, depth, continuity, grounded, goes with you"></div>
+        <div class="field"><label>Never use</label><input type="text" value="Settle down, stability, roots, stop moving, home base — anything anti-nomad or implying freedom is the problem"></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Barriers, Risks and Opportunities</div>
+      <div class="panel-grid">
+        <div class="field"><label>Key barriers</label><textarea>No consistent thread of meaning that travels across cities. Relational reset at every move. Access without continuity.</textarea></div>
+        <div class="field"><label>Risks</label><textarea>IRL dependency — this channel cannot be fully automated or delegated. Don must be physically present in Lisbon.</textarea></div>
+        <div class="field"><label>Opportunities</label><textarea>When they adopt something portable, they become global distribution — introducing dreamsedge to every new community they enter. Medium volume, maximum geographic reach.</textarea></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Launch Readiness Gate — Phase 2</div>
+      <ul class="checklist">
+        <li><input type="checkbox"> Team presence in Lisbon booked (Phase 2, Month 4–5) — city lead or Don</li>
+        <li><input type="checkbox"> 5 nomad Slack community managers identified and contacted</li>
+        <li><input type="checkbox"> Unsettled, Hacker Paradise, WiFi Tribe retreat outreach initiated</li>
+        <li><input type="checkbox"> 2–3 nomad podcast hosts identified for guest conversation</li>
+        <li><input type="checkbox"> Lisbon-specific waitlist landing page built</li>
+        <li><input type="checkbox"> All copy reviewed for portability framing — "bring this with you" not "join us here"</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CREATIVE PANEL -->
+  <div class="tab-panel cre" id="panel-cre">
+    <div class="panel-header">
+      <span class="panel-name">Creative Reawakening</span>
+      <span class="panel-score">Score 4.15 / 5.0 &nbsp;|&nbsp; Phase 3</span>
+    </div>
+    <div class="panel-grid">
+      <div>
+        <div class="field"><label>Core quote</label><input type="text" value="I don't want to be great at this. I just want to feel like I'm doing it again."></div>
+        <div class="field"><label>Voice lines</label><textarea>"I used to love doing this. I don't know why I stopped." / "I miss the version of me who made things." / "I want to get back into it. I just don't feel creative anymore."</textarea></div>
+        <div class="field"><label>Life stage</label><select><option>Any life stage. Often in structured professional environments.</option><option>Early career, creative on the side.</option><option>Mid-career, creativity dormant.</option><option>Late career, returning to self.</option></select></div>
+        <div class="field"><label>Typical roles</label><input type="text" value="Corporate knowledge workers, structured professionals — used to make things, stopped, doesn't fully know why"></div>
+        <div class="field"><label>Aliveness hunger</label><select><option>4 / 5</option><option>3 / 5</option><option>5 / 5</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Core tension</label><textarea>Creative self didn't disappear — it got quiet. Not trying to go professional. Trying to feel like themselves again.</textarea></div>
+        <div class="field"><label>Phase</label><select><option selected>Phase 3 — Creative Layer</option><option>Phase 2 — IRL Expansion</option><option>Phase 4 — Launch Activation</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Primary channels</label><textarea>Instagram (process content — beginnings not completions), creative IRL events in LA, creative Substack guest essays, Reels/TikTok (honest, low-production)</textarea></div>
+        <div class="field"><label>Lead cities</label><input type="text" value="LA primary (entertainment, music, design density). NYC secondary."></div>
+      </div>
+    </div>
+    <div class="panel-grid-2">
+      <div>
+        <div class="field"><label>First hook</label><input type="text" value="You didn't lose it. You just set it down for a while."></div>
+        <div class="field"><label>Trust timeline</label><select><option>Months — private first, tone check is the entry point, community when safe</option><option>Minutes — vibe check is everything</option><option>Weeks — event-triggered</option></select></div>
+        <div class="field"><label>Trust signal to watch for</label><input type="text" value="Shares something they made — not something we made"></div>
+      </div>
+      <div>
+        <div class="field"><label>Channel path (short form)</label><textarea>No performance pressure → tone check passed → private first creative act → shared imperfection normalized → trust deepens → active contributor → evangelism sounds like "this made me feel like myself again."</textarea></div>
+        <div class="field"><label>Psychological loop (entry + journey)</label><textarea>Entry: Sense — the pull toward something set down. Loop: Sense → Articulate privately (no audience, just making) → Be Seen only when safe and ready → Move (one small creative act) → Return (the loop becomes a regular practice). dreamsedge role: No-pressure Articulate space. Earns Be Seen trust slowly. Never pushes toward performance.</textarea></div>
+        <div class="field"><label>Don's role for this persona</label><select><option>Primary — Don's creative return story is the hook; team publishes in Don's voice before product mention</option><option>Secondary — team activates, Don present for key moments</option><option>Brand only — Don not personally required</option></select></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Vocabulary</div>
+      <div class="panel-grid-2">
+        <div class="field"><label>Use</label><input type="text" value="Return, permission, yours, safe, beginning, set it down, still there, didn't lose it"></div>
+        <div class="field"><label>Never use</label><input type="text" value="Master, improve, professional, monetize, achievement, goal, audience, performance — anything creating a standard to meet"></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Barriers, Risks and Opportunities</div>
+      <div class="panel-grid">
+        <div class="field"><label>Key barriers</label><textarea>Absence of performance pressure doesn't exist on any other platform. Creative platforms offer skill, not identity-level support.</textarea></div>
+        <div class="field"><label>Risks</label><textarea>Most tone-sensitive persona. One wrong signal — any expectation of being good — = permanent exit. No second chance.</textarea></div>
+        <div class="field"><label>Opportunities</label><textarea>Don's singer-songwriter identity is the most credible invitation possible. "This made me feel like myself again" is priceless evangelism. LA has the highest creative reawakening density of all launch cities.</textarea></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Launch Readiness Gate — Phase 3</div>
+      <ul class="checklist">
+        <li><input type="checkbox"> Phase 2 CE and Nomad channels confirmed active</li>
+        <li><input type="checkbox"> Don's creative return story written (team) and approved by Don — Instagram first</li>
+        <li><input type="checkbox"> "Beginnings not completions" Instagram content series planned (6 posts minimum)</li>
+        <li><input type="checkbox"> 3–5 creative process Substacks identified for guest essay</li>
+        <li><input type="checkbox"> One creative IRL event in LA identified and dated</li>
+        <li><input type="checkbox"> Pre-launch "First Drafts" space built (Circle or email thread)</li>
+        <li><input type="checkbox"> All Creative Reawakening copy reviewed — zero performance pressure language anywhere</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CATCH-ALL PANEL -->
+  <div class="tab-panel cat active" id="panel-cat">
+    <div class="panel-header">
+      <span class="panel-name">General Living Dreamer</span>
+      <span class="panel-score">Catch-All &nbsp;|&nbsp; All Phases</span>
+    </div>
+    <div class="panel-grid">
+      <div>
+        <div class="field"><label>Core quote</label><input type="text" value="I've built a life that works, but it doesn't fully feel like mine."></div>
+        <div class="field"><label>Voice lines</label><textarea>"I know there's a version of my life that feels more like mine."
+"Something in me knows there's more."
+"I know there's more to life than this."
+"Is this really how I want to live?"</textarea></div>
+        <div class="field"><label>Life stage</label><select><option>Any. Has not yet named their specific version of the tension.</option><option>Early adult, searching.</option><option>Mid-life, general restlessness.</option></select></div>
+        <div class="field"><label>How they arrive</label><input type="text" value="Referral from another persona, Don's TEDx, consciousness podcasts, brand-level Substack content"></div>
+        <div class="field"><label>Aliveness hunger</label><select><option>3 / 5 — present but not yet urgent</option><option>4 / 5</option><option>2 / 5 — very early stage</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Core tension</label><textarea>Feels the master tension before they've named their specific version of it. Recognizes the sentence but may not act immediately.</textarea></div>
+        <div class="field"><label>Phase</label><select><option>All phases — always active</option><option>Phase 1 only</option></select></div>
+      </div>
+      <div>
+        <div class="field"><label>Primary channels</label><textarea>Don's TEDx talk (broadest top-of-funnel), consciousness/meaning podcasts (On Being, Hidden Brain), brand-level Substack, organic referral from all 4 specific personas</textarea></div>
+        <div class="field"><label>Lead cities</label><input type="text" value="All four cities. No concentration. Wherever the brand is present."></div>
+      </div>
+    </div>
+    <div class="panel-grid-2">
+      <div>
+        <div class="field"><label>First hook (master sentence)</label><input type="text" value="I've built a life that works — but it doesn't fully feel like mine."></div>
+        <div class="field"><label>Trust timeline</label><select><option>Longer than any specific persona — recognition builds gradually</option><option>Minutes — vibe check is everything</option><option>Months — reads before acting</option></select></div>
+        <div class="field"><label>Trust signal to watch for</label><input type="text" value="Describes dreamsedge accurately to someone else — finds the right words without prompting"></div>
+      </div>
+      <div>
+        <div class="field"><label>Channel path (short form)</label><textarea>Content produces recognition → multiple touches build certainty → arrives warm from referral → quiet action (follow, subscribe) → finds their specific persona door → trust timeline accelerates → becomes specific persona evangelist.</textarea></div>
+        <div class="field"><label>Psychological loop (entry + journey)</label><textarea>Entry: Sense — the master tension. Loop: Sense → multiple Articulate passes → finds persona door → Be Seen → Move → Return. dreamsedge role: Holds the Sense until ready to Articulate. The loop helps them find their specific door. Recognition is the first product moment.</textarea></div>
+        <div class="field"><label>Don's role for this persona</label><select><option>Brand presence — TEDx is the asset, brand voice is the strategy</option><option>Primary — Don personally activates</option><option>Secondary — team activates</option></select></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Vocabulary</div>
+      <div class="panel-grid-2">
+        <div class="field"><label>Use</label><input type="text" value="Recognition, yours, feel like mine, something, alive, room to breathe, the question you keep returning to"></div>
+        <div class="field"><label>Never use</label><input type="text" value="Persona-specific language, category features, product specs, urgency — anything that narrows before recognition lands"></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Barriers, Risks and Opportunities</div>
+      <div class="panel-grid">
+        <div class="field"><label>Key barriers</label><textarea>No specific door in yet. Brand quality is the only acquisition channel — there is no shortcut.</textarea></div>
+        <div class="field"><label>Risks</label><textarea>Over-targeting specific personas in catch-all channels narrows the brand before recognition can land. Universal tension = universal entry.</textarea></div>
+        <div class="field"><label>Opportunities</label><textarea>TEDx is the most scalable existing asset. Every other persona's referral ripples through this door. Multiple smaller yeses (follow, subscribe) available below the waitlist CTA.</textarea></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="sec-label">Launch Readiness Gate — All Phases</div>
+      <ul class="checklist">
+        <li><input type="checkbox"> Don's TEDx linked from every dreamsedge property with frictionless bridge to waitlist</li>
+        <li><input type="checkbox"> 2–3 consciousness/meaning podcasts pitched for Don guest appearance</li>
+        <li><input type="checkbox"> Universal Living Dreamer Substack essay written and published</li>
+        <li><input type="checkbox"> Waitlist page copy works for cold catch-all arrivals — master tension sentence above the fold</li>
+        <li><input type="checkbox"> Follow and subscribe options live below waitlist CTA (multiple smaller yeses)</li>
+        <li><input type="checkbox"> All content audited for recognition moment — does a stranger feel seen?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- GENERATE BUTTON -->
+  <div class="btn-row">
+    <span class="btn-hint" id="btn-hint">All inputs ready — generate persona diagnostics and cross-persona strategy</span>
+    <button class="primary-btn" id="main-btn" onclick="generateDiagnostic()">Generate GTM Diagnostic</button>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="out-section" id="output">
+
+    <div class="out-header">
+      <h3>GTM Diagnostic</h3>
+      <p>Five persona views and cross-persona strategy — channel overlap, sequencing, white space, and decision log</p>
+      <div class="north-star-bar">North star: Waitlist signups for private beta launch</div>
+      <div id="opt-banner" class="opt-banner-display"></div>
+    </div>
+
+    <!-- PERSONA CARDS -->
+    <div class="cards-wrap">
+      <div class="cards-grid">
+
+        
+
+        <!-- CATCH-ALL CARD -->
+        <div class="pcard cat">
+          <div class="pcard-hdr">
+            <div class="pcard-name">General Living Dreamer</div>
+            <div class="pcard-meta">Catch-All &nbsp;·&nbsp; <span class="phase-badge phAll">All Phases</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="out-row"><div class="out-label">Territory</div><div class="out-val territory">The person who feels the master tension but hasn't named their specific version of it yet.</div></div>
+            <div class="out-row"><div class="out-label">They say</div><div class="out-quote">"I've built a life that works, but it doesn't fully feel like mine."</div><div class="out-quote" style="margin-top:4px;">"I know there's a version of my life that feels more like mine."</div><div class="out-quote" style="margin-top:4px;">"Something in me knows there's more."</div><div class="out-quote" style="margin-top:4px;">"I know there's more to life than this."</div><div class="out-quote" style="margin-top:4px;">"Is this really how I want to live?"</div></div>
+            <div class="out-row"><div class="out-label">First hook</div><div class="out-quote">"I've built a life that works — but it doesn't fully feel like mine."</div></div>
+            <div class="out-row"><div class="out-label">Channels</div><div class="out-val">Don's TEDx (broadest top-of-funnel), On Being/Hidden Brain adjacent podcasts, brand-level Substack, referral from all 4 specific personas</div></div>
+            <div class="out-row"><div class="out-label">Don's role</div><div class="out-val">Brand presence. TEDx is the most scalable existing asset. Brand voice is the strategy.</div></div>
+            <div class="out-row"><div class="out-label">Vocabulary</div><div class="tag-list"><span class="tag tag-voc">Use: recognition, feel like mine, room to breathe</span><span class="tag tag-risk">Never: persona-specific, product features, urgency</span></div></div>
+            <div class="out-row"><div class="out-row"><div class="out-label">Psychological loop</div><div class="tag-list"><span class="tag tag-loop">Entry: Sense (master tension)</span><span class="tag tag-loop">Multiple Articulate passes</span><span class="tag tag-loop">Finds persona door</span><span class="tag tag-loop">Be Seen</span><span class="tag tag-loop">Move</span><span class="tag tag-loop">Return</span><span class="tag" style="background:#E8F0EF;color:#2A6560;font-style:italic">dreamsedge: holds the Sense, recognition is the first product moment</span></div></div>
+          <div class="out-label">Channel path</div><div class="tag-list"><span class="tag tag-loop">Recognition → multiple touches → referral warmth → quiet action → specific door found → evangelist</span></div></div>
+            <div class="out-row"><div class="out-label">Barriers</div><div class="tag-list"><span class="tag tag-risk">No specific door in — brand quality is the only strategy</span><span class="tag tag-warn">Over-targeting narrows before recognition can land</span></div></div>
+            <div class="out-row"><div class="out-label">Opportunities</div><div class="tag-list"><span class="tag tag-opp">TEDx = most scalable existing asset</span><span class="tag tag-opp">Every persona referral flows through this door</span></div></div>
+            <div class="out-row">
+              <div class="signal-box cat">
+                <div class="sig-label">Scale signal</div><div class="sig-val">Catch-all arrivals accurately describing dreamsedge to others. TEDx traffic converting to waitlist follows.</div>
+                <div class="sig-label" style="margin-top:6px;">Kill signal</div><div class="sig-val">High traffic, near-zero conversion. Brand voice drifting toward product features before recognition.</div>
+              </div>
+            </div>
+            <div class="out-row"><div class="out-label">Action items</div>
+              <div class="ai"><span class="ai-n">01</span><span class="ai-t">TEDx linked from every dreamsedge property — frictionless bridge to waitlist.</span></div>
+              <div class="ai"><span class="ai-n">02</span><span class="ai-t">Pitch 2–3 consciousness/meaning podcasts for Don.</span></div>
+              <div class="ai"><span class="ai-n">03</span><span class="ai-t">Write universal Living Dreamer Substack essay.</span></div>
+              <div class="ai"><span class="ai-n">04</span><span class="ai-t">Master tension sentence above the fold on waitlist page.</span></div>
+              <div class="ai"><span class="ai-n">05</span><span class="ai-t">Multiple smaller yeses below waitlist CTA (follow, subscribe).</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PSP CARD -->
+        <div class="pcard psp">
+          <div class="pcard-hdr">
+            <div class="pcard-name">Purpose-Seeking Professional</div>
+            <div class="pcard-meta">Score 4.45 / 5.0 &nbsp;·&nbsp; <span class="phase-badge ph1">Phase 1</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="out-row"><div class="out-label">Territory</div><div class="out-val territory">The person who has built a successful life — and keeps asking whether it's actually theirs.</div></div>
+            <div class="out-row"><div class="out-label">They say</div><div class="out-quote">"I feel like there's more in me."</div><div class="out-quote" style="margin-top:4px;">"I don't want to just be successful. I want it to mean something."</div><div class="out-quote" style="margin-top:4px;">"I'm trying to figure out what I actually want."</div><div class="out-quote" style="margin-top:4px;">"I don't want to wake up in 10 years and realize I stayed small."</div></div>
+            <div class="out-row"><div class="out-label">First hook</div><div class="out-quote">"You've done everything right. Now do something true."</div></div>
+            <div class="out-row"><div class="out-label">Channels</div><div class="out-val">Substack (primary), LinkedIn organic, IRL events NYC + SF, alumni and professional Slack</div></div>
+            <div class="out-row"><div class="out-label">Don's role</div><div class="out-val">Primary. Content published in Don's voice by the team. Team hosts events. This persona trusts a person, not a brand.</div></div>
+            <div class="out-row"><div class="out-label">Vocabulary</div><div class="tag-list"><span class="tag tag-voc">Use: honest, yours, true, identity</span><span class="tag tag-risk">Never: crisis, escape, transform, optimize</span></div></div>
+            <div class="out-row"><div class="out-row"><div class="out-label">Psychological loop</div><div class="tag-list"><span class="tag tag-loop">Entry: Sense</span><span class="tag tag-loop">Articulate (content, reflection)</span><span class="tag tag-loop">Be Seen optional (event, Circle)</span><span class="tag tag-loop">Move (one quiet action)</span><span class="tag tag-loop">Return (content cycle)</span><span class="tag" style="background:#E8F0EF;color:#2A6560;font-style:italic">dreamsedge: quiet Sense space, Articulate tools, low-pressure Be Seen</span></div></div>
+          <div class="out-label">Channel path</div><div class="tag-list"><span class="tag tag-loop">Content → silence → one quiet action → trust → 2–3 referrals → culture set</span></div></div>
+            <div class="out-row"><div class="out-label">Barriers</div><div class="tag-list"><span class="tag tag-risk">No non-performative container exists</span><span class="tag tag-warn">Ecosystem offers pieces not a whole</span></div></div>
+            <div class="out-row"><div class="out-label">Opportunities</div><div class="tag-list"><span class="tag tag-opp">Rare but powerful evangelists</span><span class="tag tag-opp">NYC + SF highest PSP density</span></div></div>
+            <div class="out-row">
+              <div class="signal-box psp">
+                <div class="sig-label">Scale signal</div><div class="sig-val">PSP referrals arriving to right people. Waitlist 200+. Event follow-ups producing additional names.</div>
+                <div class="sig-label" style="margin-top:6px;">Kill signal</div><div class="sig-val">No referrals after 3 events. Waitlist growing but wrong cultural fit. Tone feeling like product marketing.</div>
+              </div>
+            </div>
+            <div class="out-row"><div class="out-label">Action items</div>
+              <div class="ai"><span class="ai-n">01</span><span class="ai-t">Launch Substack — first essay on master tension. No product mention.</span></div>
+              <div class="ai"><span class="ai-n">02</span><span class="ai-t">Publish to LinkedIn in Don's voice 2x/month. Thinker, not founder. Zero product.</span></div>
+              <div class="ai"><span class="ai-n">03</span><span class="ai-t">Run 2 events in recommended cities (NYC, SF for highest PSP density). 20-person invite lists.</span></div>
+              <div class="ai"><span class="ai-n">04</span><span class="ai-t">Join 10 pro Slack communities. Contribute 4 weeks before any dreamsedge mention.</span></div>
+              <div class="ai"><span class="ai-n">05</span><span class="ai-t">Identify 3–5 purpose/career design podcast targets.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CE CARD -->
+        <div class="pcard vbc">
+          <div class="pcard-hdr">
+            <div class="pcard-name">Continuing Education Learner</div>
+            <div class="pcard-meta">Score 4.25 / 5.0 &nbsp;·&nbsp; <span class="phase-badge ph2">Phase 2</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="out-row"><div class="out-label">Territory</div><div class="out-val territory">The person who enrolled in a program to pursue their dream — and needs a place to keep the dream alive between assignments.</div></div>
+            <div class="out-row"><div class="out-label">They say</div><div class="out-quote">"I'm studying this. I want to be practicing it."</div><div class="out-quote" style="margin-top:4px;">"I'm studying to become a filmmaker. I want to be making films."</div><div class="out-quote" style="margin-top:4px;">"The class is great. The dream feels like it lives in my notebook."</div><div class="out-quote" style="margin-top:4px;">"I want to find other people who are actually doing this."</div></div>
+            <div class="out-row"><div class="out-label">First hook</div><div class="out-quote">"You're not studying toward the dream. You're practicing it."</div></div>
+            <div class="out-row"><div class="out-label">Channels</div><div class="out-val">Continuing education programs, professional development centers, institutional partnerships, program Discord and Slack, subject-specific Reddit communities, alumni networks</div></div>
+            <div class="out-row"><div class="out-label">Don's role</div><div class="out-val">Secondary. Institutional partnerships scale independently. Don present for key pilot launch per city.</div></div>
+            <div class="out-row"><div class="out-label">Vocabulary</div><div class="tag-list"><span class="tag tag-voc">Use: practice, pursue, from study to practice</span><span class="tag tag-risk">Never: course, module, curriculum, skills</span></div></div>
+            <div class="out-row"><div class="out-row"><div class="out-label">Psychological loop</div><div class="tag-list"><span class="tag tag-loop">Entry: Move (enrolled)</span><span class="tag tag-loop">Re-Articulate (dream behind coursework)</span><span class="tag tag-loop">Be Seen in Circle</span><span class="tag tag-loop">Move (outside coursework)</span><span class="tag tag-loop">Return (dream stays present)</span><span class="tag" style="background:#E8F0EF;color:#2A6560;font-style:italic">dreamsedge: names the dream behind the learning, Circle connection, new Moves</span></div></div>
+          <div class="out-label">Channel path</div><div class="tag-list"><span class="tag tag-loop">Enrolled → Circle found → Move logged → dream shifts to present practice → peers recruited inside + outside institution</span></div></div>
+            <div class="out-row"><div class="out-label">Barriers</div><div class="tag-list"><span class="tag tag-risk">No bridge between curriculum and dream pursuit</span><span class="tag tag-warn">Institutions teach craft — nothing holds the dream behind the learning</span></div></div>
+            <div class="out-row"><div class="out-label">Opportunities</div><div class="tag-list"><span class="tag tag-opp">Institutional partnerships scale without individual outreach</span><span class="tag tag-opp">Motivated audience — dream is activated at enrollment</span></div></div>
+            <div class="out-row">
+              <div class="signal-box vbc">
+                <div class="sig-label">Scale signal</div><div class="sig-val">Members describing their dream in present tense, not future. "From study to practice" language appearing organically. Referrals crossing institutional lines.</div>
+                <div class="sig-label" style="margin-top:6px;">Kill signal</div><div class="sig-val">CE members treating dreamsedge as another course. Critique culture appearing in Circles. Any curriculum-adjacent language creeping into copy.</div>
+              </div>
+            </div>
+            <div class="out-row"><div class="out-label">Action items</div>
+              <div class="ai"><span class="ai-n">01</span><span class="ai-t">Build institutional partnership one-pager — dreamsedge holds the dream, institutions teach the craft.</span></div>
+              <div class="ai"><span class="ai-n">02</span><span class="ai-t">Identify 2–3 CE programs per city for pilot partnerships.</span></div>
+              <div class="ai"><span class="ai-n">03</span><span class="ai-t">Develop "First Move" prompt specific to CE context.</span></div>
+              <div class="ai"><span class="ai-n">04</span><span class="ai-t">Build Circle matching that connects across institutions, not just within them.</span></div>
+              <div class="ai"><span class="ai-n">05</span><span class="ai-t">Team member or Don presents at one pilot program launch per city.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOMAD CARD -->
+        <div class="pcard nom">
+          <div class="pcard-hdr">
+            <div class="pcard-name">Digital Nomad</div>
+            <div class="pcard-meta">Score 4.20 / 5.0 &nbsp;·&nbsp; <span class="phase-badge ph2">Phase 2</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="out-row"><div class="out-label">Territory</div><div class="out-val territory">The nomad who won freedom — and is now asking what it's actually for.</div></div>
+            <div class="out-row"><div class="out-label">They say</div><div class="out-quote">"I love the freedom. I just want it to feel more grounded."</div><div class="out-quote" style="margin-top:4px;">"I can go anywhere, but I want something that stays with me."</div><div class="out-quote" style="margin-top:4px;">"I feel connected wherever I go, but not deeply connected anywhere."</div><div class="out-quote" style="margin-top:4px;">"I'm not just moving. I want to be building something."</div></div>
+            <div class="out-row"><div class="out-label">First hook</div><div class="out-quote">"You can go anywhere. Now go somewhere that goes with you."</div></div>
+            <div class="out-row"><div class="out-label">Channels</div><div class="out-val">Nomad hubs (Selina, Outsite, HP, WiFi Tribe), nomad Slack communities, retreat partnerships, Lisbon IRL</div></div>
+            <div class="out-row"><div class="out-label">Don's role</div><div class="out-val">Primary — team presence in Lisbon is essential. Physical presence opens the door. City lead or Don on the ground.</div></div>
+            <div class="out-row"><div class="out-label">Vocabulary</div><div class="tag-list"><span class="tag tag-voc">Use: portability, through-line, travels with you</span><span class="tag tag-risk">Never: settle down, roots, stop moving</span></div></div>
+            <div class="out-row"><div class="out-row"><div class="out-label">Psychological loop</div><div class="tag-list"><span class="tag tag-loop">Entry: Sense (what is this freedom for?)</span><span class="tag tag-loop">Articulate</span><span class="tag tag-loop">Be Seen (IRL or Circle)</span><span class="tag tag-loop">Move (portability test)</span><span class="tag tag-loop">Return (loop travels with them)</span><span class="tag" style="background:#E8F0EF;color:#2A6560;font-style:italic">dreamsedge: portable loop, depth thread across city moves</span></div></div>
+          <div class="out-label">Channel path</div><div class="tag-list"><span class="tag tag-loop">Shared space → organic connection → city move → portability test → loyalty → global distribution</span></div></div>
+            <div class="out-row"><div class="out-label">Barriers</div><div class="tag-list"><span class="tag tag-risk">No continuity thread across movement</span><span class="tag tag-warn">IRL dependency — cannot automate or delegate</span></div></div>
+            <div class="out-row"><div class="out-label">Opportunities</div><div class="tag-list"><span class="tag tag-opp">Global distribution when adopted</span><span class="tag tag-opp">Lisbon — highest nomad density in Europe</span></div></div>
+            <div class="out-row">
+              <div class="signal-box nom">
+                <div class="sig-label">Scale signal</div><div class="sig-val">Engagement continuing after city moves. Nomads introducing dreamsedge to new communities they enter.</div>
+                <div class="sig-label" style="margin-top:6px;">Kill signal</div><div class="sig-val">Engagement dropping at first city move. Retreat partnerships producing interest but no sustained members.</div>
+              </div>
+            </div>
+            <div class="out-row"><div class="out-label">Action items</div>
+              <div class="ai"><span class="ai-n">01</span><span class="ai-t">Team in Lisbon — 2 weeks, 1 small gathering. City lead or Don.</span></div>
+              <div class="ai"><span class="ai-n">02</span><span class="ai-t">Reach out to 5 nomad Slack community managers.</span></div>
+              <div class="ai"><span class="ai-n">03</span><span class="ai-t">Contact Unsettled, HP, WiFi Tribe re: retreat integration.</span></div>
+              <div class="ai"><span class="ai-n">04</span><span class="ai-t">Identify 2–3 nomad podcast hosts for guest conversation.</span></div>
+              <div class="ai"><span class="ai-n">05</span><span class="ai-t">Build Lisbon-specific waitlist landing page.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREATIVE CARD -->
+        <div class="pcard cre">
+          <div class="pcard-hdr">
+            <div class="pcard-name">Creative Reawakening</div>
+            <div class="pcard-meta">Score 4.15 / 5.0 &nbsp;·&nbsp; <span class="phase-badge ph3">Phase 3</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="out-row"><div class="out-label">Territory</div><div class="out-val territory">The person who used to make things — and is quietly looking for the door back.</div></div>
+            <div class="out-row"><div class="out-label">They say</div><div class="out-quote">"I don't want to be great at this. I just want to feel like I'm doing it again."</div><div class="out-quote" style="margin-top:4px;">"I used to love doing this. I don't know why I stopped."</div><div class="out-quote" style="margin-top:4px;">"I miss the version of me who made things."</div><div class="out-quote" style="margin-top:4px;">"I want to get back into it. I just don't feel creative anymore."</div></div>
+            <div class="out-row"><div class="out-label">First hook</div><div class="out-quote">"You didn't lose it. You just set it down for a while."</div></div>
+            <div class="out-row"><div class="out-label">Channels</div><div class="out-val">Instagram (process content), creative IRL events LA, creative Substack guest essays, Reels/TikTok</div></div>
+            <div class="out-row"><div class="out-label">Don's role</div><div class="out-val">Primary. Don's creative return story is the hook. Team publishes in Don's voice before any product mention. This is the most personal channel.</div></div>
+            <div class="out-row"><div class="out-label">Vocabulary</div><div class="tag-list"><span class="tag tag-voc">Use: return, permission, set it down, still there</span><span class="tag tag-risk">Never: master, improve, monetize, performance</span></div></div>
+            <div class="out-row"><div class="out-row"><div class="out-label">Psychological loop</div><div class="tag-list"><span class="tag tag-loop">Entry: Sense (pull toward something set down)</span><span class="tag tag-loop">Articulate privately (no audience)</span><span class="tag tag-loop">Be Seen when safe</span><span class="tag tag-loop">Move (one small creative act)</span><span class="tag tag-loop">Return (regular practice)</span><span class="tag" style="background:#E8F0EF;color:#2A6560;font-style:italic">dreamsedge: no-pressure space, earned Be Seen, never pushes performance</span></div></div>
+          <div class="out-label">Channel path</div><div class="tag-list"><span class="tag tag-loop">No pressure → tone check → private creative act → shared imperfection → "felt like myself" evangelism</span></div></div>
+            <div class="out-row"><div class="out-label">Barriers</div><div class="tag-list"><span class="tag tag-risk">Absence of pressure doesn't exist elsewhere</span><span class="tag tag-warn">Most tone-sensitive — one wrong signal = permanent exit</span></div></div>
+            <div class="out-row"><div class="out-label">Opportunities</div><div class="tag-list"><span class="tag tag-opp">Don's creative identity = most credible invitation</span><span class="tag tag-opp">LA highest creative reawakening density</span></div></div>
+            <div class="out-row">
+              <div class="signal-box cre">
+                <div class="sig-label">Scale signal</div><div class="sig-val">Members sharing creative work they made. "This made me feel like myself again" appearing in unsolicited messages.</div>
+                <div class="sig-label" style="margin-top:6px;">Kill signal</div><div class="sig-val">Don's story not producing engagement. Creative content feeling like another platform. Any performance pressure language appearing.</div>
+              </div>
+            </div>
+            <div class="out-row"><div class="out-label">Action items</div>
+              <div class="ai"><span class="ai-n">01</span><span class="ai-t">Publish Don's creative return story (team writes, Don approves) — Instagram first, Substack second.</span></div>
+              <div class="ai"><span class="ai-n">02</span><span class="ai-t">Launch "beginnings not completions" Instagram series.</span></div>
+              <div class="ai"><span class="ai-n">03</span><span class="ai-t">Identify 3–5 creative process Substacks for guest essays.</span></div>
+              <div class="ai"><span class="ai-n">04</span><span class="ai-t">Attend 1 creative event per city per month.</span></div>
+              <div class="ai"><span class="ai-n">05</span><span class="ai-t">Build "First Drafts" pre-launch community space.</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CHANNEL OVERLAP -->
+    <div class="cross-section">
+      <div class="cross-hdr">
+        <span class="cross-title">Channel Overlap Map</span>
+        <span class="cross-sub">Where personas share channels — and where they own territory exclusively</span>
+      </div>
+      <div class="cross-body">
+        <table class="data-table">
+          <thead><tr><th>Channel</th><th>PSP</th><th>Cont. Ed</th><th>Nomad</th><th>Creative</th><th>Catch-All</th><th>Overlap risk</th></tr></thead>
+          <tbody>
+            <tr><td>Substack</td><td><span class="phase-badge ph1">Ph1 Primary</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="phase-badge ph3">Ph3 Guest</span></td><td><span class="phase-badge phAll">Brand level</span></td><td>Low — distinct voice and audience per use</td></tr>
+            <tr><td>LinkedIn (organic)</td><td><span class="phase-badge ph1">Ph1 Primary</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td>None — PSP owns this channel</td></tr>
+            <tr><td>IRL events / gatherings</td><td><span class="phase-badge ph1">Ph1 NYC + SF</span></td><td><span class="phase-badge ph2">Ph2 All cities</span></td><td><span class="phase-badge ph2">Ph2 Lisbon</span></td><td><span class="phase-badge ph3">Ph3 LA</span></td><td><span class="dot-no">—</span></td><td>Medium — manage by persona and city sequencing</td></tr>
+            <tr><td>Institutional partnerships</td><td><span class="dot-no">—</span></td><td><span class="phase-badge ph2">Ph2 Primary</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td>None — CE owns this channel exclusively</td></tr>
+            <tr><td>Instagram (process)</td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="phase-badge ph3">Ph3 Primary</span></td><td><span class="phase-badge phAll">Brand level</span></td><td>Low — Creative owns this channel</td></tr>
+            <tr><td>Nomad hubs + retreats</td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="phase-badge ph2">Ph2 Primary</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td>None — Nomad owns this channel exclusively</td></tr>
+            <tr><td>Podcasts (purpose/career)</td><td><span class="phase-badge ph1">Ph1</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td>None</td></tr>
+            <tr><td>Podcasts (nomad)</td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="phase-badge ph2">Ph2</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td>None</td></tr>
+            <tr><td>Podcasts (consciousness)</td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="phase-badge phAll">All phases</span></td><td>None — Catch-All owns this exclusively</td></tr>
+            <tr><td>Don's TEDx talk</td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="phase-badge phAll">Top-of-funnel</span></td><td>None — universal entry point, all referrals flow through it</td></tr>
+            <tr><td>Creative Mornings</td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="phase-badge ph3">Ph3</span></td><td><span class="dot-no">—</span></td><td>None — Creative owns this channel</td></tr>
+            <tr><td>Reels / TikTok</td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="dot-no">—</span></td><td><span class="phase-badge ph3">Ph3</span></td><td><span class="dot-no">—</span></td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SEQUENCING -->
+    <div class="cross-section">
+      <div class="cross-hdr">
+        <span class="cross-title">Sequencing by Phase</span>
+        <span class="cross-sub">What activates when, and the gate that must be true before advancing</span>
+      </div>
+      <div class="cross-body">
+        <table class="data-table">
+          <thead><tr><th>Phase</th><th>Months</th><th>Lead persona</th><th>Cities</th><th>Lead channels</th><th>Success gate (before advancing)</th></tr></thead>
+          <tbody>
+            <tr><td><span class="phase-badge ph1">Phase 1</span></td><td>1–3</td><td>Purpose-Seeking Professional</td><td>NYC, SF</td><td>Substack, LinkedIn organic, IRL events</td><td>PSP referrals arriving. Waitlist 200+. Event follow-ups producing additional names. Don voice confirmed on LinkedIn.</td></tr>
+            <tr><td><span class="phase-badge ph2">Phase 2</span></td><td>3–6</td><td>Continuing Education Learner + Digital Nomad</td><td>NYC, LA, SF, Lisbon active</td><td>Institutional CE partnerships, nomad hubs, Lisbon IRL, retreat outreach</td><td>CE pilot partnerships active. Circles forming and logging Moves. Don Lisbon visit complete. Nomads engaging post-city move.</td></tr>
+            <tr><td><span class="phase-badge ph3">Phase 3</span></td><td>6–9</td><td>Creative Reawakening</td><td>LA primary, all cities</td><td>Instagram process content, creative IRL, Substack guest essays, Reels</td><td>Don creative story published and resonating. "Felt like myself" language appearing in community. Instagram series producing engagement.</td></tr>
+            <tr><td><span class="phase-badge phAll">Phase 4</span></td><td>9+</td><td>All personas</td><td>All four cities</td><td>All channels + product activation</td><td>Waitlist sufficient for first cohort. Cultural DNA confirmed. Per-persona Circles ready to seed. Referral mechanism built.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- WHITE SPACE -->
+    <div class="cross-section">
+      <div class="cross-hdr">
+        <span class="cross-title">White Space by Persona</span>
+        <span class="cross-sub">What each persona owns that no other persona — and no competitor — can access</span>
+      </div>
+      <div class="cross-body">
+        <table class="data-table">
+          <thead><tr><th>Persona</th><th>Exclusive territory</th><th>Why no one else can claim it</th></tr></thead>
+          <tbody>
+            <tr><td>Purpose-Seeking Professional</td><td>The professional identity question asked quietly — "is this actually mine?" — without crisis framing or spiritual framing</td><td>LinkedIn and professional Substack are PSP-native channels. Competitors in this space are either too corporate or too woo. Neither sounds like dreamsedge.</td></tr>
+            <tr><td>Continuing Education Learner</td><td>The bridge between coursework and dream pursuit. The dream behind the learning has nowhere else to live.</td><td>Institutions teach craft — nothing holds the dream the craft is in service of. No competitor has positioned itself at this intersection. The distinction is the product.</td></tr>
+            <tr><td>Digital Nomad</td><td>Portability as the product. The depth question inside the nomad community. The Lisbon anchor and retreat ecosystem.</td><td>Nomad platforms solve logistics. Nothing solves continuity. dreamsedge is the only platform framing itself as the through-line across movement.</td></tr>
+            <tr><td>Creative Reawakening</td><td>Don's singer-songwriter identity. The "safe to begin again" container with zero performance pressure. LA creative community.</td><td>No competitor has a founder with Don's personal creative credibility. The absence of performance pressure is not a product feature anywhere else.</td></tr>
+            <tr><td>General Living Dreamer</td><td>The master tension sentence. The TEDx bridge. Universal recognition before persona specificity.</td><td>No platform has claimed the Living Dreamer as its core archetype. The first credible voice in this space earns cultural authority that compounds.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- IF/THEN DECISION LOG -->
+    <div class="cross-section">
+      <div class="cross-hdr">
+        <span class="cross-title">If / Then Decision Log</span>
+        <span class="cross-sub">Research input → strategic decision → what we do because of it</span>
+      </div>
+      <div class="cross-body">
+
+        <div class="ifthen-persona">
+          <div class="ifthen-label" style="color:var(--psp-sec);">Purpose-Seeking Professional</div>
+          <table class="ifthen-table">
+            <thead><tr><th>The research said</th><th>The decision</th><th>What we do because of it</th></tr></thead>
+            <tbody>
+              <tr><td>PSP scored 4.45/5.0 — highest of all five clusters</td><td>First beachhead persona. PSP trust-building runs in parallel with channel development for other personas — the sequencing is a priority order, not a pause.</td><td>Substack, LinkedIn organic, and IRL events in NYC and SF — all zero-budget, all trust-dependent. Per-persona channel activation sequences as PSP signal builds.</td></tr>
+              <tr><td>Converts quietly — but refers loudly to exactly 2–3 trusted people</td><td>Don't optimize for volume. Optimize for cultural fit in the first cohort.</td><td>Invitation-only event format. Every referral tracked. Those 2–3 people shape the community DNA.</td></tr>
+              <tr><td>Intellectual door opens first — reads before acting, silence is the trust signal</td><td>Content-first strategy. No conversion pressure on first contact. Do not interrupt the silence.</td><td>3–5 Substack essays live before the waitlist page. No product mention in first 60 days of content.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="ifthen-persona">
+          <div class="ifthen-label" style="color:var(--vbc-sec);">Continuing Education Learner</div>
+          <table class="ifthen-table">
+            <thead><tr><th>The research said</th><th>The decision</th><th>What we do because of it</th></tr></thead>
+            <tbody>
+              <tr><td>CE students have already enrolled — the dream is activated. The class teaches craft. The dream needs somewhere to live outside the syllabus.</td><td>dreamsedge holds the dream behind the learning. It is not another course. That distinction is the entire product for this persona.</td><td>Institutional partnership one-pager leads with the distinction. All CE copy avoids course, curriculum, module, and skill-building language. The dream is the product. The learning is the context.</td></tr>
+              <tr><td>The key product moment is Circle formation — a small group of fellow dream pursuers that makes the shift from study to present practice feel possible.</td><td>Circle discovery and matching is the highest-priority feature for CE. Without a Circle, dreamsedge is just content for this persona.</td><td>Build Circle matching that connects across institutions, not just within the same program. Circle found + Move logged = the shift. That is the test.</td></tr>
+              <tr><td>When the shift happens (from study to present practice), CE students refer peers from inside and outside their institution — referrals cross institutional lines.</td><td>The CE community is fellow dream pursuers, not classmates. Institutional partnerships give access to concentrated audiences, but referrals don't respect curriculum boundaries.</td><td>Referral invitations are framed around shared dreams, not shared courses. Track referral chains across institutional lines, not just within programs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="ifthen-persona">
+          <div class="ifthen-label" style="color:var(--nom-sec);">Digital Nomad</div>
+          <table class="ifthen-table">
+            <thead><tr><th>The research said</th><th>The decision</th><th>What we do because of it</th></tr></thead>
+            <tbody>
+              <tr><td>Has freedom — depth question is now active. Communities reset with every city move.</td><td>Portability is the product. dreamsedge must function as a through-line, not a local experience.</td><td>All copy uses portability framing — "bring this with you" not "join us here." Product must prove continuity in month 1 or they leave.</td></tr>
+              <tr><td>IRL entry is most powerful — happens in shared physical spaces</td><td>Team presence in Lisbon required. Physical presence opens the door. Cannot be replaced by digital.</td><td>Team in Lisbon, Phase 2, Months 4–5. One small gathering, no agenda. City lead or Don. Just the right room.</td></tr>
+              <tr><td>When they adopt something portable, they introduce it to every new community they enter</td><td>Medium volume, maximum geographic reach. The nomad is the global distribution mechanism.</td><td>When portability is confirmed, nomad channel is treated as broadcast — they carry dreamsedge into communities we cannot access directly.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="ifthen-persona">
+          <div class="ifthen-label" style="color:var(--cre-sec);">Creative Reawakening</div>
+          <table class="ifthen-table">
+            <thead><tr><th>The research said</th><th>The decision</th><th>What we do because of it</th></tr></thead>
+            <tbody>
+              <tr><td>Absence of performance pressure is the product — no other platform offers this</td><td>Creative Reawakening is the most tone-sensitive persona. One wrong signal = permanent exit. No second chance.</td><td>Don's creative story is published (in Don's voice by team) before any product mention. Private-first design is non-negotiable. Zero performance pressure language anywhere in this channel.</td></tr>
+              <tr><td>Not trying to go professional — trying to feel like themselves again</td><td>Never use mastery, improvement, or achievement language with this persona. Anywhere.</td><td>All Creative Reawakening copy uses permission language: "You didn't lose it. You just set it down for a while." Not "become the artist you were."</td></tr>
+              <tr><td>Don's singer-songwriter identity held alongside his professional work is the most credible proof of concept</td><td>Don's personal creative return story is the hook for this entire channel.</td><td>Don's creative return story is published on Instagram before any dreamsedge product branding appears in that channel. Team writes, Don approves. The human truth leads.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="ifthen-persona">
+          <div class="ifthen-label" style="color:var(--cat-sec);">General Living Dreamer</div>
+          <table class="ifthen-table">
+            <thead><tr><th>The research said</th><th>The decision</th><th>What we do because of it</th></tr></thead>
+            <tbody>
+              <tr><td>Catch-All arrives through content and referral, not targeted channels</td><td>Brand quality is the acquisition strategy. There is no shortcut and no targeted play.</td><td>Every piece of content that sounds fully like dreamsedge is a catch-all acquisition moment. Brand voice is held to the highest standard at all times.</td></tr>
+              <tr><td>Don's TEDx talk on human connection surfaces organically and is the broadest existing top-of-funnel asset</td><td>The TEDx is the most scalable asset dreamsedge already has. It must be activated, not rebuilt.</td><td>TEDx linked from every dreamsedge property. Frictionless bridge to waitlist page. No friction between the talk and the sign-up.</td></tr>
+              <tr><td>Converts when the brand accumulates enough touches that recognition becomes certainty</td><td>Don't try to accelerate this persona. Recognition cannot be rushed. Let it build.</td><td>Multiple smaller yeses below the waitlist CTA — follow, subscribe, share. One contact point that doesn't require a waitlist commitment.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- SAMPLE CONTENT -->
+    <div class="cross-section" id="sample-content">
+      <div class="cross-hdr">
+        <span class="cross-title">Sample Content by Persona</span>
+        <span class="cross-sub">Draft copy written in Don's voice &mdash; team publishes. Low-lift first; scale to higher-lift as capacity grows. Every piece points to one goal: waitlist signups for private beta launch.</span>
+      </div>
+      <div class="cross-body">
+
+        <!-- GENERAL LIVING DREAMER -->
+        <div class="content-persona-hdr" style="color:var(--cat-sec)">General Living Dreamer &mdash; widest entry point</div>
+        <div class="content-tiers">
+          <div class="content-tier">
+            <div class="tier-label">Low-lift &mdash; start here</div>
+            <div class="content-sample">
+              <div class="cs-type">Instagram / LinkedIn caption</div>
+              <p class="cs-copy">There's a sentence I keep hearing from people who are doing well: "I've built a good life, but it doesn't fully feel like mine." dreamsedge is for that sentence.</p>
+              <p class="cs-note">CTA: Join the waitlist. Works unchanged across platforms.</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">Waitlist email subject</div>
+              <p class="cs-copy">Something in you knows there's more.</p>
+              <p class="cs-note">Body: one-liner + waitlist link. Under 60 words. Don's voice, never brand.</p>
+            </div>
+          </div>
+          <div class="content-tier">
+            <div class="tier-label">Higher-lift &mdash; when ready</div>
+            <div class="content-sample">
+              <div class="cs-type">Substack opening &mdash; Don's voice, team writes</div>
+              <p class="cs-copy">I've spent a lot of time around people who have built things worth building. And I keep noticing the same undercurrent &mdash; a quiet sense that there's still more to express. Not a crisis. Not a complaint. Something more honest than either. dreamsedge is my response to that feeling.</p>
+              <p class="cs-note">Publish 2x/month. No product pitch. Full essay. Waitlist link at end.</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">LinkedIn post &mdash; Don's voice, team writes</div>
+              <p class="cs-copy">A friend told me recently that she'd done everything she was supposed to do and still couldn't shake the feeling that something wasn't finished. I've heard that sentence in a hundred different forms. I built dreamsedge for it.</p>
+              <p class="cs-note">2x/month. Thinker voice, not founder pitch. Zero product language.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PSP -->
+        <div class="content-persona-hdr" style="color:var(--psp-sec)">Purpose-Seeking Professional</div>
+        <div class="content-tiers">
+          <div class="content-tier">
+            <div class="tier-label">Low-lift &mdash; start here</div>
+            <div class="content-sample">
+              <div class="cs-type">Instagram / LinkedIn caption</div>
+              <p class="cs-copy">You've done everything right. Now do something true. dreamsedge &mdash; early access for people asking what's actually next.</p>
+              <p class="cs-note">CTA: Join the waitlist.</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">Waitlist email &mdash; subject + body</div>
+              <p class="cs-copy">Subject: Not a pivot. A return. / Body: You didn't build the wrong life. You built a real one. dreamsedge is for what comes next &mdash; on your terms, in your time.</p>
+              <p class="cs-note">Under 60 words. Quiet. No urgency.</p>
+            </div>
+          </div>
+          <div class="content-tier">
+            <div class="tier-label">Higher-lift &mdash; when ready</div>
+            <div class="content-sample">
+              <div class="cs-type">Substack essay opening &mdash; Don's voice</div>
+              <p class="cs-copy">There's a version of ambition that gets you very far and leaves you quietly dissatisfied. Not because you failed. Because the map you were following was someone else's. I know that feeling. I built dreamsedge for the moment you start drawing your own.</p>
+              <p class="cs-note">Distribute via PSP-heavy LinkedIn and alumni networks. No product pitch in the essay.</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">IRL event invite &mdash; team member sends personally</div>
+              <p class="cs-copy">A small event for people thinking about what's actually next. No agenda, no pitch, no outcome required. Just an honest conversation. Room for 12.</p>
+              <p class="cs-note">NYC, SF recommended for PSP density. Sent personally by team member. Warm intro only.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CE LEARNER -->
+        <div class="content-persona-hdr" style="color:var(--vbc-sec)">Continuing Education Learner</div>
+        <div class="content-tiers">
+          <div class="content-tier">
+            <div class="tier-label">Low-lift &mdash; start here</div>
+            <div class="content-sample">
+              <div class="cs-type">Instagram caption / Reddit post</div>
+              <p class="cs-copy">The class teaches the craft. dreamsedge holds the dream the craft is in service of.</p>
+              <p class="cs-note">Target: CE institution Instagram feeds, subject-specific subreddits (r/writing, r/filmmaking, r/learnprogramming).</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">Institutional outreach email &mdash; team sends</div>
+              <p class="cs-copy">We're building a space for students who enrolled because a dream got loud enough that they had to act. dreamsedge sits alongside the coursework &mdash; not competing with it. Open to discussing a quiet pilot with your cohort.</p>
+              <p class="cs-note">Team member sends. One CE institution per city per phase.</p>
+            </div>
+          </div>
+          <div class="content-tier">
+            <div class="tier-label">Higher-lift &mdash; when ready</div>
+            <div class="content-sample">
+              <div class="cs-type">Substack &mdash; Don's voice, team writes</div>
+              <p class="cs-copy">She enrolled at 38 because a dream she'd been holding for years finally got loud enough that she had to do something about it. The class was the first move. But the dream outgrew the syllabus almost immediately. dreamsedge is built for that moment.</p>
+              <p class="cs-note">Surface in CE-adjacent communities. Waitlist link + Circle invite at end.</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">Pilot launch presentation &mdash; team member or Don</div>
+              <p class="cs-copy">Short talk (10 min): the gap between coursework and dream pursuit. dreamsedge as the bridge. Circle demo. Waitlist invite for anyone who recognizes themselves in the story.</p>
+              <p class="cs-note">One per city per phase. Team member leads. Don optional.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIGITAL NOMAD -->
+        <div class="content-persona-hdr" style="color:var(--nom-sec)">Digital Nomad</div>
+        <div class="content-tiers">
+          <div class="content-tier">
+            <div class="tier-label">Low-lift &mdash; start here</div>
+            <div class="content-sample">
+              <div class="cs-type">Instagram caption</div>
+              <p class="cs-copy">You can go anywhere. dreamsedge is what goes with you.</p>
+              <p class="cs-note">Pair with a location-agnostic image. Works in nomad communities, Reddit, Slack.</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">Community post (Reddit, Slack, Nomad List)</div>
+              <p class="cs-copy">Curious if others feel this: the freedom is real, but the depth question hasn't gone away. Building something for people who've figured out the freedom and are now asking what it's for. Early access open &mdash; no sales pitch.</p>
+              <p class="cs-note">Team member posts. Personal tone. Waitlist link. No brand language.</p>
+            </div>
+          </div>
+          <div class="content-tier">
+            <div class="tier-label">Higher-lift &mdash; when ready</div>
+            <div class="content-sample">
+              <div class="cs-type">Substack &mdash; Don's voice, team writes</div>
+              <p class="cs-copy">I keep meeting people who have done the extraordinary thing of building lives on their own terms &mdash; and are now asking what those terms are for. The freedom is real. The depth question is also real. dreamsedge is for the second question.</p>
+              <p class="cs-note">Distribute via nomad newsletters and communities. Lisbon-focused for Phase 2.</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">IRL gathering &mdash; Lisbon (team presence), other cities applicable</div>
+              <p class="cs-copy">A small room for people who want depth alongside the freedom. No agenda, no pitch. Just people asking the same question in the same place.</p>
+              <p class="cs-note">Lisbon recommended (highest nomad density in Europe). City lead or Don. 2-week presence minimum.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREATIVE REAWAKENING -->
+        <div class="content-persona-hdr" style="color:var(--cre-sec)">Creative Reawakening</div>
+        <div class="content-tiers">
+          <div class="content-tier">
+            <div class="tier-label">Low-lift &mdash; start here</div>
+            <div class="content-sample">
+              <div class="cs-type">Instagram caption</div>
+              <p class="cs-copy">You didn't lose it. You just set it down for a while. dreamsedge &mdash; a place to start again, without an audience.</p>
+              <p class="cs-note">Image: process, not product. Beginning, not completion. CTA: Join the waitlist.</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">Waitlist email &mdash; subject + body</div>
+              <p class="cs-copy">Subject: It doesn't have to be great. It just has to be yours. / Body: No performance. No standards. No audience. Just you and what you used to make, finding each other again.</p>
+              <p class="cs-note">Under 60 words. No founder language. Pure recognition.</p>
+            </div>
+          </div>
+          <div class="content-tier">
+            <div class="tier-label">Higher-lift &mdash; when ready</div>
+            <div class="content-sample">
+              <div class="cs-type">Instagram / Substack &mdash; Don's voice, team writes, Don approves</div>
+              <p class="cs-copy">I stopped writing music for eleven years. Not because I stopped loving it. Because I stopped giving it room. Building dreamsedge was part of how I found my way back. That's why the creative return is one of the things we take most seriously here.</p>
+              <p class="cs-note">Instagram first, Substack second. Most personal channel. Team writes, Don approves before posting.</p>
+            </div>
+            <div class="content-sample">
+              <div class="cs-type">IRL creative gathering &mdash; team hosts</div>
+              <p class="cs-copy">A small room for people coming back to something they've been away from. No performances. No outcomes required. Just people making things again, together.</p>
+              <p class="cs-note">LA recommended for creative density. Team member hosts. Don optional but powerful if present.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ROADMAP BUTTON -->
+    <div class="roadmap-btn-row" id="roadmap-btn-row">
+      <p class="roadmap-hint">Ready to sequence the work — generate a step-by-step roadmap you can reorder and customize.</p>
+      <button class="generate-btn" id="roadmap-btn" onclick="generateRoadmap()">Build GTM Roadmap</button>
+    </div>
+
+    <!-- ROADMAP SECTION -->
+    <div class="cross-section" id="roadmap-output" style="display:none;margin-top:1.5rem;">
+      <div class="cross-hdr">
+        <span class="cross-title">GTM Roadmap</span>
+        <span class="cross-sub">Phase-by-phase actions &mdash; who does what, which channel, toward one goal: waitlist signups for private beta launch. All content in Don's voice, published by the team.</span>
+      </div>
+      <div class="cross-body" id="roadmap-body">
+        <p class="roadmap-note" style="margin-bottom:1rem;border:none;padding:0;font:400 0.78rem/1.4 'Instrument Sans','DM Sans',sans-serif;color:#9E9890;">Each step label and persona focus is editable. Change the focus dropdown and the actions update automatically.</p>
+        <div id="roadmap-steps"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- PLANNING TOOLS DIVIDER                     -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="planning-divider" style="margin-top:3rem;">
+      <span class="planning-divider-label">Planning Tools</span>
+    </div>
+
+    <!-- ONBOARDING SEQUENCE -->
+    <div class="cross-section" id="onboarding-seq">
+      <div class="cross-hdr">
+        <span class="cross-title">Onboarding Sequence</span>
+        <span class="cross-sub">What happens after someone joins the waitlist — four emails from sign-up to private beta invite. All written in Don's voice by the team. Goal: keep the dream warm, earn the trust, make the invite feel earned.</span>
+      </div>
+      <div class="cross-body">
+
+        <div class="email-arc-grid">
+
+          <!-- EMAIL 1 -->
+          <div class="email-card">
+            <div class="email-card-hdr">
+              <span class="email-num">Email 1</span>
+              <span class="email-timing">Immediate — within 1 hour</span>
+            </div>
+            <div class="email-goal">Recognition. Make them feel seen before you say anything else.</div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--cat-sec)">Catch-All</div>
+              <div class="ep-note">Subject: You're in. / Body: One sentence that names the tension they recognized. No product language. Just: we see what brought you here. Waitlist confirmation + soft promise of what's coming.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--psp-sec)">PSP</div>
+              <div class="ep-note">Subject: Something brought you here. / Body: Acknowledges the professional tension without naming it directly. "You've built something real. Something else is asking for its turn." No pitch.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--vbc-sec)">CE Learner</div>
+              <div class="ep-note">Subject: The dream behind the coursework. / Body: Names the gap between what they're studying and what they're actually reaching for. Warm, specific, no urgency.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--nom-sec)">Nomad</div>
+              <div class="ep-note">Subject: You can go anywhere. / Body: The depth question, named plainly. "The freedom is real. You're asking what it's for. That's exactly right." Wherever they are is the right place to be reading this.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--cre-sec)">Creative</div>
+              <div class="ep-note">Subject: You didn't lose it. / Body: Softest of all five. Just acknowledgment. Nothing asked. "We know what it costs to set something down. We built this for the return." No CTA beyond the confirmation.</div>
+            </div>
+          </div>
+
+          <!-- EMAIL 2 -->
+          <div class="email-card">
+            <div class="email-card-hdr">
+              <span class="email-num">Email 2</span>
+              <span class="email-timing">Day 3 — something useful</span>
+            </div>
+            <div class="email-goal">Give before you ask. One piece of content that earns the relationship.</div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--cat-sec)">Catch-All</div>
+              <div class="ep-note">Send the most resonant Substack essay. The one that generates "this is exactly it" replies. Let the content do the work of persona identification.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--psp-sec)">PSP</div>
+              <div class="ep-note">Substack essay in Don's voice — the professional tension arc. "There's a version of success that looks right and feels slightly off." No product. Full essay, waitlist link at the end only.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--vbc-sec)">CE Learner</div>
+              <div class="ep-note">Short note about the gap between coursework and dream pursuit. Include an invitation to a Circle preview (no commitment). "A small group of people in the same situation — asking the same questions."</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--nom-sec)">Nomad</div>
+              <div class="ep-note">Send a community resource or Substack piece about depth vs. mobility. Link to any nomad community content dreamsedge has produced. "We've been thinking about this too."</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--cre-sec)">Creative</div>
+              <div class="ep-note">Don's creative return story (if published) or a short note about beginnings. "Here's something we made. Not for anyone. Just because it needed to exist." Zero product language.</div>
+            </div>
+          </div>
+
+          <!-- EMAIL 3 -->
+          <div class="email-card">
+            <div class="email-card-hdr">
+              <span class="email-num">Email 3</span>
+              <span class="email-timing">Week 2 — go deeper</span>
+            </div>
+            <div class="email-goal">An invitation to participate. Not a pitch — an opening.</div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--cat-sec)">Catch-All</div>
+              <div class="ep-note">Based on any engagement signal from E1–E2, surface the most relevant persona door. If no signal, invite to a Circle preview and let them self-select.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--psp-sec)">PSP</div>
+              <div class="ep-note">Event invite (if in a recommended city) or Circle preview (if not). "A small group of people asking the same questions. No agenda. Room for 8." Entirely optional. No RSVP pressure.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--vbc-sec)">CE Learner</div>
+              <div class="ep-note">Circle invite — specific, quiet, small. "Three people in your field, at the same moment in their coursework. Meeting twice a month. Interested?" One question. One reply needed.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--nom-sec)">Nomad</div>
+              <div class="ep-note">A Move prompt — one small portable action toward the dream. "One thing you can do this week, wherever you are." No Circle pressure yet. Build the habit of Moves first.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--cre-sec)">Creative</div>
+              <div class="ep-note">A tiny, no-audience prompt. "Make something this week. Not for anyone. Just to make it. Reply and tell us what it was — or don't." No community push. Trust first.</div>
+            </div>
+          </div>
+
+          <!-- EMAIL 4 -->
+          <div class="email-card">
+            <div class="email-card-hdr">
+              <span class="email-num">Email 4</span>
+              <span class="email-timing">Pre-beta — the invite</span>
+            </div>
+            <div class="email-goal">Earned access. The invite should feel like a natural next step, not a product announcement.</div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--cat-sec)">Catch-All</div>
+              <div class="ep-note">Subject: Your invitation. / Body: Names where they've come since E1. What's opening. What they'll find inside. Gentle, specific, no countdown timer. "Whenever you're ready."</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--psp-sec)">PSP</div>
+              <div class="ep-note">"You asked a real question when you joined the waitlist. We built the space to hold it." Beta as the continuation of a conversation already started. Event community → Circle → product.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--vbc-sec)">CE Learner</div>
+              <div class="ep-note">"The dream that brought you to your coursework — dreamsedge is the next part of that yes." Beta as the Move outside the syllabus they've been circling.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--nom-sec)">Nomad</div>
+              <div class="ep-note">"Wherever you are when you read this — dreamsedge goes with you." Frame beta as the portable depth layer. Emphasize async, city-agnostic, travels with them.</div>
+            </div>
+            <div class="email-persona-row">
+              <div class="ep-persona" style="color:var(--cre-sec)">Creative</div>
+              <div class="ep-note">"No performance required. Just a room for what you're coming back to." Quietest invite of all five. No features listed. Just the space, described simply.</div>
+            </div>
+          </div>
+
+        </div><!-- end email-arc-grid -->
+
+      </div>
+    </div><!-- end onboarding-seq -->
+
+    <!-- WAITLIST TO BETA CONVERSION -->
+    <div class="cross-section" id="beta-criteria">
+      <div class="cross-hdr">
+        <span class="cross-title">Waitlist to Beta Conversion</span>
+        <span class="cross-sub">When does someone get invited? Five criteria, each with a signal threshold. Invite when any three are met. Don't rush it — the first cohort shapes the cultural DNA.</span>
+      </div>
+      <div class="cross-body">
+        <div class="beta-grid">
+
+          <div>
+            <table class="criteria-table">
+              <thead>
+                <tr>
+                  <th>Criteria</th>
+                  <th>Signal</th>
+                  <th>Gate threshold</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Persona signal</strong></td>
+                  <td>Do we know which door they came through? (referral source, email engagement, which content resonated)</td>
+                  <td class="gate">At least one clear persona signal — PSP, CE, Nomad, Creative, or Catch-All through self-identification</td>
+                </tr>
+                <tr>
+                  <td><strong>Engagement depth</strong></td>
+                  <td>Opened at least 2 of 4 onboarding emails. Clicked or replied to at least one.</td>
+                  <td class="gate">2+ opens, 1+ click or reply</td>
+                </tr>
+                <tr>
+                  <td><strong>Referral source</strong></td>
+                  <td>Organic discovery (lower signal) vs. referred by a known member (higher signal) vs. IRL event / event (highest signal)</td>
+                  <td class="gate">Referred or IRL = invite-ready at lower engagement threshold. Organic = needs stronger engagement signal.</td>
+                </tr>
+                <tr>
+                  <td><strong>City concentration</strong></td>
+                  <td>Is there a Circle forming in their city? Is there enough density for IRL moments?</td>
+                  <td class="gate">Minimum 3 waitlist members in the same city before inviting any one of them — Circles need a room</td>
+                </tr>
+                <tr>
+                  <td><strong>Time on waitlist</strong></td>
+                  <td>How long have they been waiting? Too short = low trust earned. Too long = they may have moved on.</td>
+                  <td class="gate">Minimum 3 weeks on waitlist. Maximum 6 months without a re-engagement check-in.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div style="font:700 0.72rem/1 'Instrument Sans','DM Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#7A6E5F;margin-bottom:.75rem;">Beta cohort targets (first launch)</div>
+            <table class="criteria-table">
+              <thead>
+                <tr><th>Persona</th><th>Target seats</th><th>Rationale</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>PSP</strong></td><td>40%</td><td>Highest trust builders, highest referral quality. Set the culture.</td></tr>
+                <tr><td><strong>CE Learner</strong></td><td>20%</td><td>Institutional credibility + Circle formation speed.</td></tr>
+                <tr><td><strong>Nomad</strong></td><td>15%</td><td>Geographic distribution signal — tests portability.</td></tr>
+                <tr><td><strong>Creative</strong></td><td>15%</td><td>Emotional range signal — if Creatives stay, the product holds depth.</td></tr>
+                <tr><td><strong>Catch-All</strong></td><td>10%</td><td>Cultural diversity + persona-discovery data for future targeting.</td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:1rem;background:#E8F0EF;border-radius:6px;padding:.75rem 1rem;">
+              <div style="font:700 0.72rem/1 'Instrument Sans','DM Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#2A6560;margin-bottom:.4rem;">Tracking recommendation</div>
+              <div style="font:400 0.8rem/1.45 'Instrument Sans','DM Sans',sans-serif;color:#1A1C1E;">Add a "How did you hear about us?" field to the waitlist form with options: a friend told me / saw it on LinkedIn / Substack / Instagram / IRL event / other. UTM parameters for all digital channels. This data drives the referral mechanics and cohort selection.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- end beta-criteria -->
+
+    <!-- REFERRAL MECHANICS -->
+    <div class="cross-section" id="referral-mechanics">
+      <div class="cross-hdr">
+        <span class="cross-title">Referral Mechanics</span>
+        <span class="cross-sub">How someone actually refers another person — the method, what the team provides, and how you know it worked. PSP referrals build the culture. Nomad referrals build the reach. All referral paths lead to the waitlist.</span>
+      </div>
+      <div class="cross-body">
+        <div class="referral-grid">
+
+          <div class="referral-card">
+            <div class="referral-persona" style="color:var(--psp-sec)">Purpose-Seeking Professional</div>
+            <div class="referral-method">Personal, named invitation. No mass sharing.</div>
+            <div class="referral-detail">After a event or Circle, team member follows up: "Is there one or two people in your world who are asking the same questions?" PSP refers by personally forwarding a note — not a link. The act of personal forwarding is the trust signal.</div>
+            <div class="referral-detail">Team provides: a 2-sentence note they can forward as-is, in Don's voice. No "invite your friends" language. Framed as: "I thought of you when I read this."</div>
+            <div class="referral-team">Tracking: UTM on waitlist link in forwarded note. Source = "psp-referral." Ask "who told you about us?" on sign-up form.</div>
+          </div>
+
+          <div class="referral-card">
+            <div class="referral-persona" style="color:var(--vbc-sec)">Continuing Education Learner</div>
+            <div class="referral-method">Cohort-to-cohort. One student tells two others in the same class or program.</div>
+            <div class="referral-detail">Team provides: a one-liner they can paste in a class group chat or WhatsApp. Not branded. Personal: "This is what I've been using alongside the coursework — thought you might want to check it out." Waitlist link + 1 sentence of context.</div>
+            <div class="referral-detail">Institutional path: if a CE pilot is running, the institution itself becomes the referral vector. Team provides materials for instructors to share with cohort members organically.</div>
+            <div class="referral-team">Tracking: UTM on link ("ce-cohort"). Source field on waitlist form includes "instructor / classmate / institution."</div>
+          </div>
+
+          <div class="referral-card">
+            <div class="referral-persona" style="color:var(--nom-sec)">Digital Nomad</div>
+            <div class="referral-method">Community broadcast. One nomad shares in a Slack, Discord, or nomad forum they trust.</div>
+            <div class="referral-detail">Team provides: a short post template they can adapt and post themselves. Feels personal, not promotional. "I've been using this and it's been useful — for anyone who's been feeling the depth question lately." Waitlist link.</div>
+            <div class="referral-detail">Team member can also post directly in communities they have standing in (Nomad List, Remote Year Slack, etc.) — but only with genuine community credibility, not cold.</div>
+            <div class="referral-team">Tracking: UTM by community ("nomad-list," "remote-year," etc.). Volume over quality — more OK here than PSP channel.</div>
+          </div>
+
+          <div class="referral-card">
+            <div class="referral-persona" style="color:var(--cre-sec)">Creative Reawakening</div>
+            <div class="referral-method">Ultra-soft. Sharing content, not an invite.</div>
+            <div class="referral-detail">No formal "refer a friend" mechanic. Creative referral happens when someone shares the Instagram post, the Substack essay, or Don's creative return story — because it resonated. The content is the referral mechanism.</div>
+            <div class="referral-detail">Team's job: make the content shareable by people who don't want to seem like they're promoting something. The post should feel like it was written for a friend, not for an audience.</div>
+            <div class="referral-team">Tracking: Instagram share data, Substack referral tracking. "How did you hear?" = "a friend shared something." This is qualitative signal, not volume.</div>
+          </div>
+
+          <div class="referral-card">
+            <div class="referral-persona" style="color:var(--cat-sec)">General Living Dreamer</div>
+            <div class="referral-method">Simple link. Lowest friction, lowest trust signal — but widest reach.</div>
+            <div class="referral-detail">Standard waitlist link goes everywhere: LinkedIn bio, Instagram bio, Substack footer, email signature. No special mechanics needed. Catch-All referral = anyone who shares organic content or the waitlist link in a context dreamsedge doesn't control.</div>
+            <div class="referral-detail">Team tracks which content generates organic link-sharing (UTM on all placements). High-share content gets more distribution.</div>
+            <div class="referral-team">Tracking: UTM by channel and content piece. "How did you hear?" = "social media / LinkedIn / Substack." High volume, lower trust — supplement with engagement depth criteria before beta invite.</div>
+          </div>
+
+          <div class="referral-card" style="background:#F4F2EE;border-color:#C8C4BE;">
+            <div class="referral-persona" style="color:#7A6E5F;border-color:#C8C4BE;">Referral tracking setup (team action)</div>
+            <div class="referral-method">What the team needs to build before launch</div>
+            <div class="referral-detail"><strong>Waitlist form field:</strong> "How did you hear about dreamsedge?" with options: a friend told me personally / saw it on LinkedIn / Substack / Instagram / IRL event / other</div>
+            <div class="referral-detail"><strong>UTM structure:</strong> utm_source=[channel] utm_medium=[persona] utm_campaign=[phase]. Example: utm_source=linkedin utm_medium=psp utm_campaign=phase1</div>
+            <div class="referral-detail"><strong>Referral success signal:</strong> Referred person completes the waitlist form AND opens at least E1. A share without a sign-up doesn't count.</div>
+            <div class="referral-team">Review referral data monthly. If PSP referral rate is below 1.5x (each PSP brings in fewer than 1.5 others on average), the event format or E3 invitation needs adjustment.</div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- end referral-mechanics -->
+
+    <!-- CONTENT CALENDAR -->
+    <div class="cross-section" id="content-calendar">
+      <div class="cross-hdr">
+        <span class="cross-title">Content Calendar — Phase 1 Skeleton</span>
+        <span class="cross-sub">Monthly cadence for a small team. Every piece written in Don's voice by the team. Low-lift sustainable rhythm — two Substack, two LinkedIn, four Instagram, one event every 6 weeks. Scale up in Phase 2 when capacity allows.</span>
+      </div>
+      <div class="cross-body">
+
+        <div class="cal-header-row">
+          <div class="cal-col-hdr"></div>
+          <div class="cal-col-hdr">Substack</div>
+          <div class="cal-col-hdr">LinkedIn</div>
+          <div class="cal-col-hdr">Instagram</div>
+        </div>
+
+        <div class="cal-week">
+          <div class="cal-week-label">Week 1</div>
+          <div>
+            <div class="cal-channel">Substack</div>
+            <div class="cal-item">Catch-All / PSP essay — the master tension, Don's voice. Opens the month wide.</div>
+            <div class="cal-note">~800 words. No product pitch. Waitlist link in footer only.</div>
+          </div>
+          <div>
+            <div class="cal-channel">LinkedIn</div>
+            <div class="cal-item">Post in Don's voice — one observation from the essay, made standalone. Thinker, not founder.</div>
+            <div class="cal-note">150–200 words. No product language. End with a question that invites replies.</div>
+          </div>
+          <div>
+            <div class="cal-channel">Instagram</div>
+            <div class="cal-item">Caption from the Catch-All hook. Process image or text-only. Waitlist link in bio.</div>
+            <div class="cal-note">Two versions: one for feed, one for story. Keep visual simple.</div>
+          </div>
+        </div>
+
+        <div class="cal-week">
+          <div class="cal-week-label">Week 2</div>
+          <div>
+            <div class="cal-channel">Substack</div>
+            <div class="cal-item">—</div>
+            <div class="cal-note">No second essay this week. Let week 1 breathe.</div>
+          </div>
+          <div>
+            <div class="cal-channel">LinkedIn</div>
+            <div class="cal-item">Second LinkedIn post — a different angle. CE Learner or Nomad signal. "I keep hearing this from people who enrolled in [X] because a dream got loud enough..."</div>
+            <div class="cal-note">Personal story format. Don's voice. No product. 150–200 words.</div>
+          </div>
+          <div>
+            <div class="cal-channel">Instagram</div>
+            <div class="cal-item">Persona-specific caption — PSP or Creative hook. "You've done everything right. Now do something true." or "You didn't lose it. You just set it down."</div>
+            <div class="cal-note">Rotate persona hooks across the month. Don't repeat two weeks in a row.</div>
+          </div>
+        </div>
+
+        <div class="cal-week">
+          <div class="cal-week-label">Week 3</div>
+          <div>
+            <div class="cal-channel">Substack</div>
+            <div class="cal-item">CE Learner or Nomad essay — the dream behind the coursework, or the depth question. Month alternates: PSP heavy months, CE/Nomad heavy months.</div>
+            <div class="cal-note">Same format as week 1. One essay. No product. Waitlist footer.</div>
+          </div>
+          <div>
+            <div class="cal-channel">LinkedIn</div>
+            <div class="cal-item">—</div>
+            <div class="cal-note">Two LinkedIn per month is the rhythm. Week 3 is off.</div>
+          </div>
+          <div>
+            <div class="cal-channel">Instagram</div>
+            <div class="cal-item">Nomad or CE caption — city-agnostic. "You can go anywhere. dreamsedge is what goes with you." or "The class teaches the craft. dreamsedge holds the dream."</div>
+            <div class="cal-note">Four Instagram per month — one per week. One from each persona hook category per month.</div>
+          </div>
+        </div>
+
+        <div class="cal-week">
+          <div class="cal-week-label">Week 4</div>
+          <div>
+            <div class="cal-channel">Substack</div>
+            <div class="cal-item">—</div>
+            <div class="cal-note">Two essays per month is the limit for Phase 1. Quality over cadence.</div>
+          </div>
+          <div>
+            <div class="cal-channel">LinkedIn</div>
+            <div class="cal-item">—</div>
+          </div>
+          <div>
+            <div class="cal-channel">Instagram</div>
+            <div class="cal-item">Creative Reawakening caption — "beginnings, not completions" series. Process-focused image.</div>
+            <div class="cal-note">End of month. Quiet, personal tone. Let it sit over the weekend.</div>
+          </div>
+        </div>
+
+        <div class="cal-week" style="background:#F4F2EE;border-radius:6px;padding:.75rem 1rem;border:none;margin-top:.75rem;">
+          <div class="cal-week-label" style="color:#2A6560;">Every 6 weeks</div>
+          <div style="grid-column:2/-1;">
+            <div class="cal-channel">IRL Event (Phase 1)</div>
+            <div class="cal-item">One event in a recommended city (NYC, SF for PSP density). 12 people max. Team member hosts. Invite list built personally from waitlist + warm referrals. No brand materials. No agenda.</div>
+            <div class="cal-note">After each event: send a personal follow-up to attendees (E3-style). This is the highest-trust action in Phase 1.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.25rem;background:#E8F0EF;border-radius:6px;padding:.75rem 1rem;">
+          <div style="font:700 0.72rem/1 'Instrument Sans','DM Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#2A6560;margin-bottom:.5rem;">Monthly constants — Phase 1</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;">
+            <div style="text-align:center;background:#fff;border-radius:5px;padding:.6rem .4rem;">
+              <div style="font:700 1.4rem/1 'Instrument Sans','DM Sans',sans-serif;color:#2A6560;">2</div>
+              <div style="font:400 0.72rem/1.2 'Instrument Sans','DM Sans',sans-serif;color:#7A6E5F;margin-top:.25rem;">Substack essays</div>
+            </div>
+            <div style="text-align:center;background:#fff;border-radius:5px;padding:.6rem .4rem;">
+              <div style="font:700 1.4rem/1 'Instrument Sans','DM Sans',sans-serif;color:#2A6560;">2</div>
+              <div style="font:400 0.72rem/1.2 'Instrument Sans','DM Sans',sans-serif;color:#7A6E5F;margin-top:.25rem;">LinkedIn posts</div>
+            </div>
+            <div style="text-align:center;background:#fff;border-radius:5px;padding:.6rem .4rem;">
+              <div style="font:700 1.4rem/1 'Instrument Sans','DM Sans',sans-serif;color:#2A6560;">4</div>
+              <div style="font:400 0.72rem/1.2 'Instrument Sans','DM Sans',sans-serif;color:#7A6E5F;margin-top:.25rem;">Instagram posts</div>
+            </div>
+            <div style="text-align:center;background:#fff;border-radius:5px;padding:.6rem .4rem;">
+              <div style="font:700 1.4rem/1 'Instrument Sans','DM Sans',sans-serif;color:#2A6560;">1 / 6 wks</div>
+              <div style="font:400 0.72rem/1.2 'Instrument Sans','DM Sans',sans-serif;color:#7A6E5F;margin-top:.25rem;">IRL event</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- end content-calendar -->
+  </div>
+</div>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll(".tab-btn").forEach(function(b){ b.classList.remove("active"); });
+  document.querySelectorAll(".tab-panel").forEach(function(p){ p.classList.remove("active"); });
+  document.querySelector(".tab-btn." + id).classList.add("active");
+  document.getElementById("panel-" + id).classList.add("active");
+}
+
+var generated = false;
+function generateDiagnostic() {
+  var out = document.getElementById("output");
+  out.classList.add("visible");
+  if (!generated) {
+    generated = true;
+    document.getElementById("main-btn").textContent = "Regenerate Diagnostic";
+    document.getElementById("btn-hint").textContent = "Update any input above and regenerate to see changes";
+  }
+  setTimeout(function(){ out.scrollIntoView({ behavior: "smooth", block: "start" }); }, 100);
+  updateOptBanner();
+  var rbr = document.getElementById('roadmap-btn-row');
+  if (rbr) rbr.classList.add('visible');
+}
+function updateOptBanner() {
+  var goal = document.getElementById('opt-goal').value.trim();
+  var because = document.getElementById('opt-because').value.trim();
+  var banner = document.getElementById('opt-banner');
+  if (!banner) return;
+  if (goal) {
+    banner.textContent = 'Optimizing for: ' + goal + (because ? ' — ' + because : '');
+    banner.style.display = 'block';
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+// ── Roadmap persona data ──────────────────────────────────────
+var roadmapPersonaData = {
+  cat: {
+    label: 'General Living Dreamer',
+    goal: 'First waitlist signups + brand recognition across widest audience',
+    lowLift: [
+      'Launch Substack — 2 posts/month in Don\'s voice',
+      'Publish LinkedIn 2x/month — thinker voice, no product',
+      'Activate waitlist landing page — Catch-All recognition hook',
+      'Begin organic presence in alumni + professional Slack groups'
+    ],
+    highLift: [
+      'Run first IRL event — 12 people max, recommended city (NYC or SF)',
+      'Team member attends 1–2 adjacent professional events'
+    ],
+    team: [
+      'Content writer: Substack + LinkedIn in Don\'s voice',
+      'Event host: city team member',
+      'Waitlist page: team member with copy access'
+    ],
+    gate: 'First waitlist signups flowing + one event completed'
+  },
+  psp: {
+    label: 'Purpose-Seeking Professional',
+    goal: 'PSP beachhead — trust built, referral chain active, cultural DNA seeded',
+    lowLift: [
+      'LinkedIn posts in Don\'s voice 2x/month — thinker, not founder',
+      'Alumni + professional Slack presence (organic)',
+      'Substack essays distributed to PSP-heavy networks'
+    ],
+    highLift: [
+      'Run 2 IRL events in recommended cities (NYC, SF for PSP density) — 12 people max',
+      'Team member attends 1–2 PSP-adjacent professional events per city'
+    ],
+    team: [
+      'Content writer: Substack + LinkedIn in Don\'s voice',
+      'Event host: NYC, SF team members',
+      'Network activator: alumni + professional Slack'
+    ],
+    gate: 'Referral chain active — PSP members sharing with 2–3 others each'
+  },
+  vbc: {
+    label: 'CE Learner',
+    goal: 'First CE pilot partnerships active + CE Circles forming',
+    lowLift: [
+      'CE institutional outreach — 1 institution per city (NYC, LA, SF recommended)',
+      'CE-adjacent social content + hashtag presence',
+      'Continue Substack + LinkedIn from previous step'
+    ],
+    highLift: [
+      'CE pilot launch — 1 per city, team member or Don presents',
+      'First CE Circles seeded'
+    ],
+    team: [
+      'CE partnerships: dedicated team member per city',
+      'Circle seeding: team member comfortable facilitating'
+    ],
+    gate: 'CE Circles active + at least 1 institutional pilot running'
+  },
+  nom: {
+    label: 'Digital Nomad',
+    goal: 'Nomad community presence established + Lisbon foothold',
+    lowLift: [
+      'Nomad community posts — Reddit, Slack, Nomad List',
+      'Lisbon outreach to nomad community (Lisbon team lead)',
+      'Continue Substack + LinkedIn from previous step'
+    ],
+    highLift: [
+      'Team presence in Lisbon — 2 weeks, 1 small event. City lead or Don.',
+      'Nomad Circles seeded'
+    ],
+    team: [
+      'Lisbon: Lisbon-based team lead',
+      'Community posting: team member with nomad community standing'
+    ],
+    gate: 'Nomad engagement post-city-move + Lisbon community active'
+  },
+  cre: {
+    label: 'Creative Reawakening',
+    goal: '"Felt like myself" language appearing in responses — Creative Circles forming',
+    lowLift: [
+      'Instagram process content — "beginnings, not completions" series',
+      'Don\'s creative return story on Instagram (team writes, Don approves)',
+      'Expand to creative community subreddits + Facebook groups'
+    ],
+    highLift: [
+      'IRL creative event — LA recommended (team hosts)',
+      'Guest Substack essay in Don\'s voice',
+      'Creative Circles seeded'
+    ],
+    team: [
+      'Instagram: social content creator (team)',
+      'Creative IRL: LA team member or Don',
+      'Essay: content writer + Don review'
+    ],
+    gate: '"Felt like myself again" language in responses + Creative Circles active'
+  },
+  launch: {
+    label: 'Private Beta Launch',
+    goal: 'First cohort onboarded — waitlist to private beta',
+    lowLift: [
+      'Waitlist → beta invite emails (per-persona onboarding sequences)',
+      'Continue Substack + LinkedIn',
+      'Seed all 5 persona Circles with waitlist members'
+    ],
+    highLift: [
+      'Private beta launch in city with highest waitlist concentration',
+      'First cohort onboarded — full team activation',
+      'Referral mechanics active for beta members to share waitlist'
+    ],
+    team: [
+      'Onboarding: full team',
+      'Circle facilitation: one team member per persona Circle',
+      'Launch event: city lead where waitlist is densest'
+    ],
+    gate: 'Waitlist sufficient for first cohort + team ready to facilitate Circles'
+  }
+};
+
+var roadmapStepDefaults = ['cat', 'psp', 'vbc+nom', 'cre', 'launch'];
+
+function renderRoadmapStep(idx, personaKey) {
+  var data = roadmapPersonaData[personaKey] || roadmapPersonaData.cat;
+  var stepId = 'rms-' + idx;
+  var el = document.getElementById(stepId);
+  if (!el) return;
+
+  var labelInput = el.querySelector('.roadmap-step-label-input');
+  var currentLabel = labelInput ? labelInput.value : ('Step ' + (idx + 1));
+
+  var selOptions = [
+    ['cat','General Living Dreamer'],['psp','Purpose-Seeking Professional'],
+    ['vbc','CE Learner'],['nom','Digital Nomad'],['cre','Creative Reawakening'],['launch','Private Beta Launch']
+  ].map(function(o) {
+    return '<option value="' + o[0] + '"' + (o[0] === personaKey ? ' selected' : '') + '>' + o[1] + '</option>';
+  }).join('');
+
+  function items(arr) {
+    return arr.map(function(t) { return '<div class="roadmap-item">' + t + '</div>'; }).join('');
+  }
+
+  el.innerHTML = [
+    '<div class="roadmap-step-controls">',
+    '  <input class="roadmap-step-label-input" type="text" value="' + currentLabel + '" title="Edit step name">',
+    '  <select class="roadmap-persona-select" onchange="renderRoadmapStep(' + idx + ', this.value)">',
+    selOptions,
+    '  </select>',
+    '  <span class="roadmap-step-goal">' + data.goal + '</span>',
+    '</div>',
+    '<div class="roadmap-cols">',
+    '  <div><div class="roadmap-col-hdr">Low-lift actions</div>' + items(data.lowLift) + '</div>',
+    '  <div><div class="roadmap-col-hdr">Higher-lift actions</div>' + items(data.highLift) + '</div>',
+    '  <div><div class="roadmap-col-hdr">Team ownership</div>' + items(data.team) + '<div class="roadmap-gate">' + data.gate + '</div></div>',
+    '</div>'
+  ].join('\n');
+}
+
+function generateRoadmap() {
+  var section = document.getElementById('roadmap-output');
+  if (!section) return;
+  section.style.display = 'block';
+
+  var container = document.getElementById('roadmap-steps');
+  var defaults = ['cat','psp','vbc','nom','cre','launch'];
+  container.innerHTML = '';
+  defaults.forEach(function(persona, idx) {
+    var div = document.createElement('div');
+    div.className = 'roadmap-step';
+    div.id = 'rms-' + idx;
+    container.appendChild(div);
+    renderRoadmapStep(idx, persona);
+  });
+
+  document.getElementById('roadmap-btn').textContent = 'Regenerate Roadmap';
+  setTimeout(function() {
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// Opt banner: update live when inputs change
+(function() {
+  var g = document.getElementById('opt-goal');
+  var b = document.getElementById('opt-because');
+  if (g) g.addEventListener('input', function() {
+    if (document.getElementById('output').classList.contains('visible')) updateOptBanner();
+  });
+  if (b) b.addEventListener('input', function() {
+    if (document.getElementById('output').classList.contains('visible')) updateOptBanner();
+  });
+})();
+
+</script>
+</body>
+</html>
